@@ -28,23 +28,31 @@ Only paths in `PUBLIC_PATHS` in `scripts/build-site.mjs` are published (`index.h
 skipped, and a unit test fails if any deployed file is not covered by a `cleared` content
 register entry.
 
-## One-time repository settings (owner)
+## Repository settings
 
-These are GitHub settings, not files, and need repository admin rights:
+These are GitHub settings, not files. They were applied at repository level on 2026-12-15;
+organisation-wide policies were not changed. Changing them needs repository admin rights.
 
-1. **Pages source.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. **Protect `main`** (recommended; free for public repositories). Settings → Rules → add a
-   ruleset for `main`:
-   - require a pull request before merging;
-   - require the status check **Lint, format and tests** to pass;
-   - block force pushes and deletion.
+| Area           | Setting                                                                                      | Where                        |
+| -------------- | -------------------------------------------------------------------------------------------- | ---------------------------- |
+| `main` ruleset | "Protect main": require a pull request (0 approvals), block deletion and force pushes        | Settings → Rules → Rulesets  |
+| `main` ruleset | Required status check **Lint, format and tests** (GitHub Actions), branch must be up to date | same ruleset                 |
+| `main` ruleset | No bypass actors (admins follow the same rules)                                              | same ruleset                 |
+| Branches       | Automatically delete head branches after merge                                               | Settings → General           |
+| Security       | Dependabot alerts; secret scanning; push protection                                          | Settings → Advanced Security |
+| Actions        | Only GitHub-owned actions allowed; full-SHA pinning required                                 | Settings → Actions → General |
+| Actions        | Default `GITHUB_TOKEN` read-only; workflows cannot approve pull requests                     | Settings → Actions → General |
+| Pages          | Source: GitHub Actions; HTTPS enforced                                                       | Settings → Pages             |
+| Environment    | `github-pages` deploys only from `main`                                                      | Settings → Environments      |
 
-   GitHub does not let anyone approve their own pull request. While the owner is the only
-   maintainer, set required approvals to **0**: the owner's approval is the act of merging.
-   Raise it to 1 when a second reviewer joins.
+**Approvals.** GitHub does not let anyone approve their own pull request. While the owner is the
+only maintainer, required approvals are **0**: the owner's approval is the act of merging.
+Raise it to 1 when a second reviewer joins.
 
-3. **Environment.** The `github-pages` environment is created automatically on first deploy.
-   Optionally restrict it to the `main` branch.
+**Allowed actions.** Because only GitHub-owned actions are allowed and SHA pinning is
+required, any new action must be from `actions/*` or `github/*` and referenced by full
+commit SHA with a version comment, or the workflow will not run. To update an action,
+resolve the new tag's commit SHA (`gh api repos/actions/<name>/git/ref/tags/<tag>`).
 
 ## Verifying a deployment
 
