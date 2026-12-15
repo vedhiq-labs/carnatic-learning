@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------
+# Content with unverified publication rights (see docs/CONTENT-REGISTER.md).
+# These paths must never be committed until the owner records clearance
+# in content-register.json. Keep this block at the top of the file.
+# ---------------------------------------------------------------
+original-artifacts/
+private-content/
+
+# Dependencies and build output
+node_modules/
+_site/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Secrets and local settings (never commit)
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

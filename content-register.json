@@ -1,0 +1,142 @@
+{
+  "$comment": "Machine-readable content attribution and licensing register. Human-readable version: docs/CONTENT-REGISTER.md (keep both in sync; tests check that every id appears there). Only the project owner may change an entry's status to 'cleared'. Each entry has a 'domain': application-code (proprietary to VedhIQ Labs, see LICENSE), musical-content (owned per item by its rights holder) or third-party-asset (see THIRD-PARTY-NOTICES.md).",
+  "statuses": {
+    "cleared": "Owner has recorded that the content may be published in the public repository and site.",
+    "pending-review": "Low risk (e.g. factual data) but not yet approved by the owner. Not public.",
+    "unverified": "Publication rights unknown. Must not be committed or deployed.",
+    "excluded": "Decided not to publish."
+  },
+  "domains": {
+    "application-code": "Proprietary code owned by VedhIQ Labs; governed by LICENSE.",
+    "musical-content": "Notation, sahitya, compositions, recordings and derived musical data; owned per item by its rights holder.",
+    "third-party-asset": "Fonts and other third-party assets shipped to visitors; see THIRD-PARTY-NOTICES.md."
+  },
+  "entries": [
+    {
+      "id": "CR-001",
+      "domain": "application-code",
+      "title": "Kids Swara Sthala Practice: application code",
+      "category": "code",
+      "description": "HTML/CSS/JS user interface, tala hand illustration (SVG drawn in code), harmonium keyboard, Web Audio synthesis (metronome, harmonium, thambura), scheduler and settings storage.",
+      "source": "original-artifacts/Kids Swara Sthala Practice.html",
+      "rightsHolder": "VedhIQ Labs",
+      "license": "Proprietary, all rights reserved (see LICENSE)",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": ["original-artifacts/Kids Swara Sthala Practice.html"],
+      "notes": "The code itself is the owner's, but the file also embeds CR-002 and CR-003, so the file as a whole stays excluded. Code must be separated from content before it can be committed."
+    },
+    {
+      "id": "CR-002",
+      "domain": "musical-content",
+      "title": "Varisai and alankaram notation (Sarali 14, Janta 9, Dhattu 2, Saptha tala alankaram 8)",
+      "category": "notation",
+      "description": "Swara notation for beginner exercises, embedded in CR-001.",
+      "source": "Cited in the app as 'Gana Kala Bodhini by Pancha Iyer', pp. 1-3, 4-8, 9-10, 14-19. Edition, publisher and year not recorded.",
+      "rightsHolder": "Unknown. Underlying exercises are traditional; the printed transcription/edition may be protected.",
+      "license": "Unknown",
+      "status": "unverified",
+      "publicRepoAllowed": false,
+      "paths": [],
+      "notes": "Needed: book edition details and either confirmation that the transcription is not protected, written permission, or an independent transcription made by the project."
+    },
+    {
+      "id": "CR-003",
+      "domain": "musical-content",
+      "title": "Melakarta raga scale data (12 ragas)",
+      "category": "data",
+      "description": "Raga names, melakarta numbers and swarasthana semitone positions, embedded in CR-001.",
+      "source": "Standard Carnatic music theory (melakarta system).",
+      "rightsHolder": "None expected (factual)",
+      "license": "Facts; generally not subject to copyright",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": [],
+      "notes": "Low risk. Awaiting owner approval before publishing."
+    },
+    {
+      "id": "CR-004",
+      "domain": "application-code",
+      "title": "Varnam Practice: application code",
+      "category": "code",
+      "description": "HTML/CSS/JS user interface, tala hand illustration, harmonium keyboard, Web Audio synthesis (metronome, harmonium, violin voice with gamaka pitch curves, thambura), section sequencing, scheduler and settings storage.",
+      "source": "original-artifacts/Varnam Practice.html",
+      "rightsHolder": "VedhIQ Labs",
+      "license": "Proprietary, all rights reserved (see LICENSE)",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": ["original-artifacts/Varnam Practice.html"],
+      "notes": "The file embeds CR-005, CR-006 and CR-007 and stays excluded until code and content are separated."
+    },
+    {
+      "id": "CR-005",
+      "domain": "musical-content",
+      "title": "Varnam notation and sahitya (24 Adi tala varnams)",
+      "category": "notation-and-lyrics",
+      "description": "Swara notation with sahitya (lyrics) for 24 varnams, section by section, embedded in CR-004.",
+      "source": "Cited in the app as 'Ganamrutha Varnamalika', pp. 1-63. Editor, publisher, edition and year not recorded.",
+      "rightsHolder": "Unknown. See per-varnam list in docs/CONTENT-REGISTER.md.",
+      "license": "Unknown",
+      "status": "unverified",
+      "publicRepoAllowed": false,
+      "paths": [],
+      "notes": "Two items credit 20th-century tune or lyric authors (A. S. Panchapakesa Iyer; N. S. Chidambaram) and are high risk. Others credit earlier composers, but the printed transcription may still be protected."
+    },
+    {
+      "id": "CR-006",
+      "domain": "musical-content",
+      "title": "Raga data for varnams (26 ragas)",
+      "category": "data",
+      "description": "Melakarta or parent references, swarasthanas, arohanam/avarohanam, alternate (anya) swaras, and per-swara gamaka parameters, embedded in CR-004.",
+      "source": "Scales: standard theory. Gamaka parameters: authored for the app.",
+      "rightsHolder": "Scales: none expected (factual). Parameters: VedhIQ Labs.",
+      "license": "Facts and owner's own parameters",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": [],
+      "notes": "Low risk. Arohanam/avarohanam for janya ragas should be checked for accuracy as well as rights."
+    },
+    {
+      "id": "CR-007",
+      "domain": "musical-content",
+      "title": "Violin gamaka model reference recording",
+      "category": "derived-parameters",
+      "description": "The app states the violin gamakas were 'shaped on a professional violin rendering of Sami ninne'. Only numeric parameters are used; no audio is included.",
+      "source": "Unidentified recording.",
+      "rightsHolder": "Unknown performer/label",
+      "license": "Not applicable if only general musical parameters were derived; to be confirmed",
+      "status": "unverified",
+      "publicRepoAllowed": false,
+      "paths": [],
+      "notes": "Identify the recording. Do not describe it on the public site until confirmed. No recording may ever be committed without a licence."
+    },
+    {
+      "id": "CR-008",
+      "domain": "third-party-asset",
+      "title": "Baloo 2 typeface",
+      "category": "font",
+      "description": "Display and notation font used by both original apps.",
+      "source": "Ek Type, distributed through Google Fonts (https://fonts.google.com/specimen/Baloo+2).",
+      "rightsHolder": "Ek Type",
+      "license": "SIL Open Font License 1.1",
+      "status": "cleared",
+      "publicRepoAllowed": true,
+      "paths": [],
+      "notes": "Originals load it from the Google Fonts CDN (third-party request). Phase 1 plan: self-host under assets/fonts/baloo2/ together with its OFL.txt, then add those paths here."
+    },
+    {
+      "id": "CR-009",
+      "domain": "application-code",
+      "title": "VedhIQ Labs platform code and documentation",
+      "category": "code",
+      "description": "Website shell, styles, build/serve scripts, tests, CI workflows and documentation written for this repository.",
+      "source": "This repository",
+      "rightsHolder": "VedhIQ Labs",
+      "license": "Proprietary, all rights reserved (see LICENSE)",
+      "status": "cleared",
+      "publicRepoAllowed": true,
+      "paths": ["index.html", "modules.json", "assets/css/site.css", "assets/img/favicon.svg"],
+      "notes": "Public deployable files are listed; tooling and docs are covered by the same entry."
+    }
+  ]
+}

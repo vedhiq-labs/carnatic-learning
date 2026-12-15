@@ -1,0 +1,9 @@
+node_modules/
+_site/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+original-artifacts/
+private-content/
+package-lock.json
