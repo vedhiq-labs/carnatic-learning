@@ -1,0 +1,17 @@
+{
+  "$comment": "Demonstration exercise, content register CR-010 (cleared). Traditional raga scale and Adi tala structure, set out by VedhIQ Labs; not copied from any book, website or recording. Notation format: see assets/js/core/notation.js.",
+  "id": "mayamalavagowla-scale",
+  "title": "Mayamalavagowla",
+  "subtitle": "Arohanam and avarohanam",
+  "raga": {
+    "name": "Mayamalavagowla",
+    "semitones": [0, 1, 4, 5, 7, 8, 11],
+    "sthanas": ["", "1", "3", "1", "", "1", "3"]
+  },
+  "tala": "adi",
+  "base": 1,
+  "lines": [
+    { "label": "Arohanam", "swaras": "S R G M P D N S'" },
+    { "label": "Avarohanam", "swaras": "S' N D P M G R S" }
+  ]
+}

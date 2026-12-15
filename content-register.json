@@ -115,28 +115,117 @@
       "domain": "third-party-asset",
       "title": "Baloo 2 typeface",
       "category": "font",
-      "description": "Display and notation font used by both original apps.",
+      "description": "Display and notation font of the design system (headings, buttons, swaras). Latin subset, self-hosted.",
       "source": "Ek Type, distributed through Google Fonts (https://fonts.google.com/specimen/Baloo+2).",
       "rightsHolder": "Ek Type",
       "license": "SIL Open Font License 1.1",
       "status": "cleared",
       "publicRepoAllowed": true,
-      "paths": [],
-      "notes": "Originals load it from the Google Fonts CDN (third-party request). Phase 1 plan: self-host under assets/fonts/baloo2/ together with its OFL.txt, then add those paths here."
+      "paths": ["assets/fonts/baloo2/"],
+      "notes": "Self-hosted at assets/fonts/baloo2/ (Latin subset woff2) with OFL.txt alongside, as planned in Phase 0. The design prototypes keep a local copy in design/prototypes/fonts/ (git-ignored)."
     },
     {
       "id": "CR-009",
       "domain": "application-code",
       "title": "VedhIQ Labs platform code and documentation",
       "category": "code",
-      "description": "Website shell, styles, build/serve scripts, tests, CI workflows and documentation written for this repository.",
+      "description": "Website shell, design system (tokens, components, styleguide, module template), styles, scripts, build/serve tooling, tests, CI workflows and documentation written for this repository.",
       "source": "This repository",
       "rightsHolder": "VedhIQ Labs",
       "license": "Proprietary, all rights reserved (see LICENSE)",
       "status": "cleared",
       "publicRepoAllowed": true,
-      "paths": ["index.html", "modules.json", "assets/css/site.css", "assets/img/favicon.svg"],
-      "notes": "Public deployable files are listed; tooling and docs are covered by the same entry."
+      "paths": [
+        "index.html",
+        "modules.json",
+        "assets/css/",
+        "assets/js/",
+        "assets/icons/",
+        "assets/img/",
+        "styleguide/"
+      ],
+      "notes": "Public deployable code is listed by folder. Fonts and musical content are separate entries (CR-008, CR-010, CR-014). Tooling, templates and docs are covered by the same entry."
+    },
+    {
+      "id": "CR-010",
+      "domain": "musical-content",
+      "title": "Demonstration exercise: Mayamalavagowla arohanam and avarohanam in Adi tala",
+      "category": "demonstration",
+      "description": "One ascending and descending scale in Mayamalavagowla with sthana numbers, played over Adi tala (laghu of 4 plus two dhrutams) with clap, finger and wave actions. Used by the homepage and styleguide players.",
+      "source": "Set out by VedhIQ Labs for the design prototypes from standard theory. Not copied from any book, website or recording.",
+      "rightsHolder": "None expected for the scale and tala (traditional, factual); the layout is VedhIQ Labs' own work",
+      "license": "Facts / proprietary layout (see LICENSE)",
+      "status": "cleared",
+      "publicRepoAllowed": true,
+      "paths": ["assets/data/demo/mayamalavagowla-scale.json"],
+      "notes": "Cleared by the owner on 2026-12-15 (design system approval). Evidence: a raga scale and a tala structure are musical facts; the notation was set out by VedhIQ Labs and not copied from any book, website or recording. The same exercise also appears in the local design prototypes (design/prototypes/, git-ignored because of CR-011 to CR-013)."
+    },
+    {
+      "id": "CR-011",
+      "domain": "third-party-asset",
+      "title": "Rozha One typeface",
+      "category": "font",
+      "description": "Latin subset (woff2) used by design prototype A (Classical Heritage) for headings.",
+      "source": "Indian Type Foundry, distributed through Google Fonts (https://fonts.google.com/specimen/Rozha+One). Licence text from the google/fonts repository.",
+      "rightsHolder": "Indian Type Foundry",
+      "license": "SIL Open Font License 1.1",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": [
+        "design/prototypes/fonts/rozha-one-400.woff2",
+        "design/prototypes/fonts/rozha-one-OFL.txt"
+      ],
+      "notes": "Prototype only (directions A and B, not chosen on 2026-12-15). Stays pending-review and git-ignored; not used by the site."
+    },
+    {
+      "id": "CR-012",
+      "domain": "third-party-asset",
+      "title": "Hind typeface",
+      "category": "font",
+      "description": "Latin subset (woff2) used by design prototype A (Classical Heritage) for text.",
+      "source": "Indian Type Foundry, distributed through Google Fonts (https://fonts.google.com/specimen/Hind). Licence text from the google/fonts repository.",
+      "rightsHolder": "Indian Type Foundry",
+      "license": "SIL Open Font License 1.1",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": [
+        "design/prototypes/fonts/hind-400.woff2",
+        "design/prototypes/fonts/hind-500.woff2",
+        "design/prototypes/fonts/hind-600.woff2",
+        "design/prototypes/fonts/hind-OFL.txt"
+      ],
+      "notes": "Prototype only (directions A and B, not chosen on 2026-12-15). Stays pending-review and git-ignored; not used by the site."
+    },
+    {
+      "id": "CR-013",
+      "domain": "third-party-asset",
+      "title": "IBM Plex Sans typeface",
+      "category": "font",
+      "description": "Latin subset (woff2) used by design prototype B (Modern Music Academy).",
+      "source": "IBM, distributed through Google Fonts (https://fonts.google.com/specimen/IBM+Plex+Sans). Licence text from the google/fonts repository.",
+      "rightsHolder": "IBM",
+      "license": "SIL Open Font License 1.1",
+      "status": "pending-review",
+      "publicRepoAllowed": false,
+      "paths": [
+        "design/prototypes/fonts/ibm-plex-sans-400-700.woff2",
+        "design/prototypes/fonts/ibm-plex-sans-OFL.txt"
+      ],
+      "notes": "Prototype only (directions A and B, not chosen on 2026-12-15). Stays pending-review and git-ignored; not used by the site."
+    },
+    {
+      "id": "CR-014",
+      "domain": "third-party-asset",
+      "title": "Atkinson Hyperlegible Next typeface",
+      "category": "font",
+      "description": "Reading font of the design system. Latin subset (woff2), self-hosted.",
+      "source": "Braille Institute of America, distributed through Google Fonts (https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next). Licence text from the google/fonts repository.",
+      "rightsHolder": "Braille Institute of America",
+      "license": "SIL Open Font License 1.1",
+      "status": "cleared",
+      "publicRepoAllowed": true,
+      "paths": ["assets/fonts/atkinson-next/"],
+      "notes": "Cleared by the owner on 2026-12-15 (design system approval). SIL Open Font License 1.1 permits redistribution and self-hosting; OFL.txt ships alongside the font. A local copy also sits in design/prototypes/fonts/ (git-ignored)."
     }
   ]
 }

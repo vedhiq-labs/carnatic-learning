@@ -4,7 +4,8 @@ A free, interactive Carnatic music learning website: tala with hand actions, swa
 up as they sound, and a drone tuned to your sruti. It works on desktop, tablet, iPhone and
 Android, and is hosted on GitHub Pages.
 
-**Status:** Phase 0 (foundation). Practice modules are being prepared.
+**Status:** Phase 0 foundation and the design system are in place: a homepage practice player
+for Adi tala with a demonstration exercise. Practice modules are being prepared.
 
 ## Quick start
 
@@ -17,6 +18,7 @@ npm run check   # lint, format, unit and browser tests
 
 ## Documentation
 
+- [Design system](DESIGN.md) (living styleguide at `styleguide/`)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Local setup](docs/SETUP.md)
 - [Deployment](docs/DEPLOYMENT.md)
@@ -33,5 +35,6 @@ npm run check   # lint, format, unit and browser tests
 
 ## Contributing
 
-Work on a feature branch, run `npm run check`, and open a pull request. Changes to `main` are
+Work on a feature branch, follow [DESIGN.md](DESIGN.md), run `npm run check` and
+`npm run qa:visual`, and open a pull request. Changes to `main` are
 merged only with the project owner's approval and deploy automatically to GitHub Pages.

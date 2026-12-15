@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+  Module page template. Copy to modules/<slug>/index.html (paths assume that depth)
+  and register the module in modules.json. Required by DESIGN.md section 10:
+  - keep the four shared stylesheets in this order, theme-init.js in the head and
+    app.js as the only page script;
+  - keep the shell: skip link, .app > .rail + main#main, .tabbar;
+  - colours, fonts, spacing and motion come from tokens only (no raw values);
+  - children's modules add data-tone="playful" to <body>;
+  - tests/unit/design-compliance.test.js checks every page under modules/.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="description" content="MODULE DESCRIPTION" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MODULE TITLE · Carnatic Learning · VedhIQ Labs</title>
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <script src="../../assets/js/core/theme-init.js"></script>
+    <link
+      rel="preload"
+      href="../../assets/fonts/baloo2/baloo2-400-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../assets/fonts/atkinson-next/atkinson-next-400-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/base.css" />
+    <link rel="stylesheet" href="../../assets/css/components.css" />
+    <link rel="stylesheet" href="../../assets/css/layout.css" />
+    <!-- Optional: module-specific styles, tokens only. -->
+    <!-- <link rel="stylesheet" href="module.css" /> -->
+    <script type="module" src="../../assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="app">
+      <header class="rail">
+        <a class="brand" href="../../" aria-label="Carnatic Learning by VedhIQ Labs, home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect class="brand-tile" width="40" height="40" rx="11" />
+            <circle class="brand-dot" cx="20" cy="20" r="8.5" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Carnatic Learning</span>
+            <span class="brand-by">VedhIQ Labs</span>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list" role="list">
+            <li>
+              <a class="nav-link" href="../../">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../../assets/icons/icons.svg#i-home" /></svg
+                >Home
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="./" aria-current="page">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../../assets/icons/icons.svg#i-book" /></svg
+                >MODULE NAME
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="rail-foot">
+          <button
+            class="btn btn-secondary rail-theme"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+          >
+            <svg class="icon theme-light-icon" aria-hidden="true">
+              <use href="../../assets/icons/icons.svg#i-moon" />
+            </svg>
+            <svg class="icon theme-dark-icon" aria-hidden="true">
+              <use href="../../assets/icons/icons.svg#i-sun" />
+            </svg>
+            <span data-theme-text>Dark theme</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <div class="page">
+          <h1>MODULE TITLE</h1>
+          <p class="page-intro">One or two sentences saying what the learner will practise.</p>
+
+          <!-- Module content: use components from styleguide/index.html. -->
+
+          <footer class="site-footer">
+            <p>
+              © 2026 VedhIQ Labs. All rights reserved. Source and rights for this module's content:
+              CONTENT REGISTER ID.
+            </p>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Quick links">
+      <a class="tabbar-link" href="../../">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#i-home" /></svg
+        ><span>Home</span>
+      </a>
+      <a class="tabbar-link" href="./" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#i-book" /></svg
+        ><span>MODULE NAME</span>
+      </a>
+      <button class="tabbar-link" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon theme-light-icon" aria-hidden="true">
+          <use href="../../assets/icons/icons.svg#i-moon" />
+        </svg>
+        <svg class="icon theme-dark-icon" aria-hidden="true">
+          <use href="../../assets/icons/icons.svg#i-sun" />
+        </svg>
+        <span>Theme</span>
+      </button>
+    </nav>
+  </body>
+</html>

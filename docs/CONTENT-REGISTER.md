@@ -33,7 +33,7 @@ Automated tests enforce it (see [Enforcement](#enforcement)).
 | `unverified`     | Publication rights unknown                               | Not allowed        |
 | `excluded`       | Decided not to publish                                   | Not allowed        |
 
-## Inventory (Phase 0, 2026-12-15)
+## Inventory (Phase 0, updated 2026-12-15 for the design system)
 
 Ownership is recorded in three separate domains. Owning the application code says nothing
 about who owns the music it plays.
@@ -59,15 +59,35 @@ Each item is owned by its own rights holder, independently of the application co
 | CR-005 | Varnam notation and sahitya (24 varnams)                          | _Ganamrutha Varnamalika_                    | Unknown (see table below)       | Unknown     | `unverified`     |
 | CR-006 | Raga data for varnams (26 ragas, gamaka parameters)               | Standard theory + own parameters            | None expected / VedhIQ Labs     | Facts / own | `pending-review` |
 | CR-007 | Violin gamaka model reference recording                           | Unidentified recording of _Sami ninne_      | Unknown                         | To confirm  | `unverified`     |
+| CR-010 | Demonstration exercise: Mayamalavagowla scale over Adi tala       | Set out by VedhIQ Labs from standard theory | None expected / VedhIQ Labs     | Facts / own | `cleared`        |
 
 ### C. Third-party software and fonts
 
 Full list: [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). Only assets shipped to
 visitors are tracked here.
 
-| ID     | Content          | Source                   | Rights holder | Licence     | Status    |
-| ------ | ---------------- | ------------------------ | ------------- | ----------- | --------- |
-| CR-008 | Baloo 2 typeface | Ek Type via Google Fonts | Ek Type       | SIL OFL 1.1 | `cleared` |
+| ID     | Content                              | Source                               | Rights holder                | Licence     | Status           |
+| ------ | ------------------------------------ | ------------------------------------ | ---------------------------- | ----------- | ---------------- |
+| CR-008 | Baloo 2 typeface                     | Ek Type via Google Fonts             | Ek Type                      | SIL OFL 1.1 | `cleared`        |
+| CR-011 | Rozha One typeface (prototype A)     | Indian Type Foundry via Google Fonts | Indian Type Foundry          | SIL OFL 1.1 | `pending-review` |
+| CR-012 | Hind typeface (prototype A)          | Indian Type Foundry via Google Fonts | Indian Type Foundry          | SIL OFL 1.1 | `pending-review` |
+| CR-013 | IBM Plex Sans typeface (prototype B) | IBM via Google Fonts                 | IBM                          | SIL OFL 1.1 | `pending-review` |
+| CR-014 | Atkinson Hyperlegible Next typeface  | Braille Institute via Google Fonts   | Braille Institute of America | SIL OFL 1.1 | `cleared`        |
+
+### Design system content (CR-008, CR-010, CR-014) and prototypes (CR-011 to CR-013)
+
+On 2026-12-15 the owner approved the Interactive Learning Studio design direction and
+cleared what it uses:
+
+- **CR-014 Atkinson Hyperlegible Next** and the existing **CR-008 Baloo 2** are self-hosted in
+  `assets/fonts/` with each font's `OFL.txt` alongside.
+- **CR-010**, the demonstration exercise (`assets/data/demo/mayamalavagowla-scale.json`), is a
+  raga scale and tala structure set out by VedhIQ Labs from standard theory, with no notation
+  copied from books or recordings.
+
+The prototypes of the two directions not chosen stay local in `design/prototypes/`
+(git-ignored), with their fonts CR-011 to CR-013 left `pending-review`. They are never
+deployed.
 
 ### CR-001 and CR-004: why the original files are excluded
 

@@ -10,6 +10,7 @@ export default [
       'test-results/',
       'playwright-report/',
       'blob-report/',
+      'design/screenshots/',
       'original-artifacts/',
       'private-content/',
     ],
@@ -17,7 +18,7 @@ export default [
   js.configs.recommended,
   {
     // Code shipped to the browser.
-    files: ['assets/**/*.js', 'modules/**/*.js'],
+    files: ['assets/**/*.js', 'modules/**/*.js', 'design/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -35,7 +36,7 @@ export default [
   },
   {
     // Playwright callbacks passed to page.evaluate() run inside the browser.
-    files: ['tests/e2e/**/*.js'],
+    files: ['tests/e2e/**/*.js', 'tests/e2e/support/*.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
   {

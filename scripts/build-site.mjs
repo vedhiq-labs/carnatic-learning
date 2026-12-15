@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PUBLIC_PATHS = ['index.html', 'modules.json', 'assets', 'modules'];
+export const PUBLIC_PATHS = ['index.html', 'modules.json', 'assets', 'modules', 'styleguide'];
 
 // Never deploy these, even if they appear inside an allowlisted folder.
 export const BLOCKED_NAMES = ['original-artifacts', 'private-content', 'node_modules'];

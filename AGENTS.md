@@ -42,7 +42,24 @@ rule wins; raise the conflict with the project owner.
 - Only files in the allowlist in `scripts/build-site.mjs` are deployed.
 - Record significant decisions in `docs/ARCHITECTURE.md` (Decision log).
 
-## 4. Audio and mobile
+## 4. Design system
+
+- **`DESIGN.md` is the single source of truth for visual design and user experience.** Every
+  page, module and component must comply with it. When code and `DESIGN.md` disagree, fix one of
+  them in the same pull request; design changes are proposed in `DESIGN.md` first.
+- Use the shared tokens (`assets/css/tokens.css`) and components (`assets/css/components.css`,
+  `assets/js/components/`). Module CSS uses tokens only: no raw colours, font names, ad hoc
+  shadows or `@font-face`.
+- Start new modules from `templates/module/index.html`; show every component change in the
+  styleguide (`styleguide/index.html`).
+- Music is shown with the shared notation, tala, hand, sruti, tempo, swara and player
+  components, never restyled per module. Children's modules use `data-tone="playful"`, which
+  changes shape, size and motion only, never colours or fonts.
+- Design changes must not alter musical behaviour (section 2.1); the regression tests prove it.
+- Before a pull request, run `npm run qa:visual` and look at the screenshots at 390, 768, 1024,
+  1440 and 1920 px in light and dark.
+
+## 5. Audio and mobile
 
 - Audio uses the Web Audio API and starts only from a user gesture (browser autoplay rules).
 - Respect browser audio restrictions. **Do not claim** that iPhone silent-switch, background or
@@ -52,7 +69,7 @@ rule wins; raise the conflict with the project owner.
 - Support older iOS Safari: provide fallbacks for newer CSS such as `light-dark()`.
 - Respect `prefers-reduced-motion` and `prefers-color-scheme`.
 
-## 5. Testing
+## 6. Testing
 
 Run `npm run check` before every commit. It runs ESLint, Prettier, Vitest and Playwright.
 
@@ -63,11 +80,13 @@ Tests must cover, as the matching features arrive:
 - exercise sequencing, playback event timings and tempo calculations;
 - audio start, pause/resume and stop;
 - navigation, and storage isolation between modules;
-- content policy (no uncleared content committable or deployable).
+- content policy (no uncleared content committable or deployable);
+- design compliance: token contrast, tokens-only CSS, page shell, keyboard access, 44 px targets
+  and no overflow (see `DESIGN.md` section 13).
 
 GitHub Actions runs the same checks on every pull request and before every production deploy.
 
-## 6. Git and deployment
+## 7. Git and deployment
 
 - One feature branch per change: `feature/<short-name>`, or `fix/<short-name>` for fixes.
 - Descriptive commit messages: an imperative summary line plus a body that explains why.
@@ -75,7 +94,7 @@ GitHub Actions runs the same checks on every pull request and before every produ
 - Merging to `main` (with owner approval) deploys automatically to GitHub Pages.
 - Rollback: revert the merge commit through a pull request.
 
-## 7. Dependencies
+## 8. Dependencies
 
 - Dev-only, pinned to exact versions, and justified. There are no runtime dependencies.
 - Current set: ESLint, @eslint/js, globals, Prettier, Vitest, Playwright.
@@ -84,7 +103,7 @@ GitHub Actions runs the same checks on every pull request and before every produ
 - GitHub Actions are pinned to full commit SHAs with a version comment. Workflows use
   least-privilege `permissions` (`contents: read` by default) and `persist-credentials: false`.
 
-## 8. Ownership and licensing
+## 9. Ownership and licensing
 
 - **Application code is proprietary to VedhIQ Labs** (see `LICENSE`). Never add an MIT,
   Apache, GPL or any other open-source licence to it, and never copy code under a licence
@@ -97,21 +116,23 @@ GitHub Actions runs the same checks on every pull request and before every produ
 - Use original, public-domain or appropriately licensed content only. Where book-derived
   content is not cleared, keep modules working with original demonstration exercises.
 
-## 9. Documentation
+## 10. Documentation
 
 Update the matching documents with every feature:
 
+- `DESIGN.md`: visual and UX standards, tokens and components
 - `docs/ARCHITECTURE.md`: structure, module contract, decisions
 - `docs/SETUP.md`: local development
 - `docs/DEPLOYMENT.md`: CI, Pages and release process
 - `docs/CONTENT-REGISTER.md` and `content-register.json`: content and rights
 - `README.md`: overview and links
 
-## 10. Definition of done
+## 11. Definition of done
 
 - Behaviour preserved, and regression tests pass.
 - `npm run check` is green locally and in CI.
-- Layout checked at phone, tablet and desktop sizes, in both orientations.
+- Complies with `DESIGN.md`; `npm run qa:visual` reports no problems and its screenshots were
+  reviewed at phone, tablet and desktop sizes, in both themes and orientations.
 - Content register updated; no uncleared content in the diff.
 - Documentation updated.
 - A pull request is open and awaiting owner approval.

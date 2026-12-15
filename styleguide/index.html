@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="The Carnatic Learning design system: tokens and components with live examples."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Design system · Carnatic Learning · VedhIQ Labs</title>
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <script src="../assets/js/core/theme-init.js"></script>
+    <link
+      rel="preload"
+      href="../assets/fonts/baloo2/baloo2-400-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/atkinson-next/atkinson-next-400-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <script type="module" src="../assets/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="app">
+      <header class="rail">
+        <a class="brand" href="../" aria-label="Carnatic Learning by VedhIQ Labs, home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect class="brand-tile" width="40" height="40" rx="11" />
+            <circle class="brand-dot" cx="20" cy="20" r="8.5" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Carnatic Learning</span>
+            <span class="brand-by">VedhIQ Labs</span>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list" role="list">
+            <li>
+              <a class="nav-link" href="../">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#i-home" /></svg
+                >Home
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="./" aria-current="page">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#i-swatch" /></svg
+                >Design system
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="rail-foot">
+          <button
+            class="btn btn-secondary rail-theme"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+          >
+            <svg class="icon theme-light-icon" aria-hidden="true">
+              <use href="../assets/icons/icons.svg#i-moon" />
+            </svg>
+            <svg class="icon theme-dark-icon" aria-hidden="true">
+              <use href="../assets/icons/icons.svg#i-sun" />
+            </svg>
+            <span data-theme-text>Dark theme</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <div class="page">
+          <h1>Design system</h1>
+          <p class="page-intro">
+            Every page and module is built from these tokens and components. The rules behind them
+            are in DESIGN.md in the repository. Switch the theme to check both.
+          </p>
+
+          <!-- ============ Colour ============ -->
+          <section class="sg-section" aria-labelledby="sg-colour">
+            <h2 id="sg-colour">Colour</h2>
+            <p class="sg-lead">
+              Turmeric marks the practice band, kumkum marks what is happening now, and indigo
+              carries the text. Each colour has a light and a dark value.
+            </p>
+            <ul class="sg-swatches" role="list">
+              <li>
+                <span class="sg-chip sg-bg"></span><span>Background<code>--color-bg</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-surface"></span
+                ><span>Surface<code>--color-surface</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-ink"></span><span>Ink<code>--color-ink</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-muted"></span
+                ><span>Muted text<code>--color-muted</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-line"></span><span>Line<code>--color-line</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-band"></span
+                ><span>Turmeric band<code>--color-band</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-band-ink"></span
+                ><span>Band ink<code>--color-band-ink</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-accent"></span
+                ><span>Kumkum, now<code>--color-accent</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-accent-text"></span
+                ><span>Kumkum text<code>--color-accent-text</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-highlight"></span
+                ><span>Current line<code>--color-highlight</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-selected"></span
+                ><span>Selected<code>--color-selected</code></span>
+              </li>
+              <li>
+                <span class="sg-chip sg-success"></span
+                ><span>Success<code>--color-success</code></span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- ============ Typography ============ -->
+          <section class="sg-section" aria-labelledby="sg-type">
+            <h2 id="sg-type">Typography</h2>
+            <p class="sg-lead">
+              Baloo 2 for headings, buttons and swaras. Atkinson Hyperlegible Next for reading,
+              chosen for letters that are hard to confuse.
+            </p>
+            <div class="sg-type">
+              <p class="sg-t-3xl">Page title, 3xl</p>
+              <p class="sg-t-2xl">Large heading, 2xl</p>
+              <p class="sg-t-xl">Section heading, xl</p>
+              <p class="sg-t-l">Lead text, l. Sing Sa with the drone until it feels steady.</p>
+              <p class="sg-t-m">
+                Body text, m. Adi tala has eight counts in three groups, called angas.
+              </p>
+              <p class="sg-t-s">Secondary text, s. Labels and descriptions.</p>
+              <p class="sg-t-xs">Caption, xs. Legends and small print.</p>
+            </div>
+          </section>
+
+          <!-- ============ Space, shape, motion ============ -->
+          <section class="sg-section" aria-labelledby="sg-tokens">
+            <h2 id="sg-tokens">Space, shape and motion</h2>
+            <div class="sg-specs">
+              <dl>
+                <dt>Spacing</dt>
+                <dd>4, 8, 12, 16, 24, 32, 48, 64, 96 px</dd>
+                <dt>Content</dt>
+                <dd>1240 px maximum</dd>
+                <dt>Targets</dt>
+                <dd>44 px minimum</dd>
+              </dl>
+              <dl>
+                <dt>Radius</dt>
+                <dd>8, 12, 20 px; pills for choices</dd>
+                <dt>Borders</dt>
+                <dd>1 px dividers, 2 px controls</dd>
+                <dt>Shadow</dt>
+                <dd>Dialogs only</dd>
+              </dl>
+              <dl>
+                <dt>Motion</dt>
+                <dd>80, 150, 240, 400 ms</dd>
+                <dt>Easing</dt>
+                <dd>Ease out; spring in the playful tone</dd>
+                <dt>Reduced</dt>
+                <dd>All durations become 0</dd>
+              </dl>
+            </div>
+          </section>
+
+          <!-- ============ Buttons ============ -->
+          <section class="sg-section" aria-labelledby="sg-buttons">
+            <h2 id="sg-buttons">Buttons</h2>
+            <p class="sg-lead">
+              One primary action per area. Start is the largest control on a practice screen.
+            </p>
+            <div class="sg-row">
+              <button class="btn btn-primary" type="button">Begin lesson</button>
+              <button class="btn btn-secondary" type="button">Choose a raga</button>
+              <button class="btn btn-ghost" type="button">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#i-info" /></svg
+                >Help
+              </button>
+              <button class="btn btn-primary btn-large" type="button">Large action</button>
+              <button class="icon-btn" type="button" aria-label="Close">
+                <svg class="icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#i-close" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============ Form controls ============ -->
+          <section class="sg-section" aria-labelledby="sg-forms">
+            <h2 id="sg-forms">Form controls</h2>
+            <div class="sg-grid-2">
+              <div class="field">
+                <label class="field-label" for="sg-select">Dropdown</label>
+                <select id="sg-select" class="select">
+                  <option>Sarali varisai</option>
+                  <option>Janta varisai</option>
+                </select>
+                <p class="field-hint">
+                  Native select: keyboard and screen reader support built in.
+                </p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="sg-slider">Slider</label>
+                <input id="sg-slider" class="slider" type="range" min="0" max="100" value="80" />
+              </div>
+              <fieldset class="field segmented">
+                <legend class="field-label">Segmented choice</legend>
+                <label><input type="radio" name="sg-seg" checked /><span>1st</span></label>
+                <label><input type="radio" name="sg-seg" /><span>2nd</span></label>
+                <label><input type="radio" name="sg-seg" /><span>3rd</span></label>
+              </fieldset>
+              <div class="field">
+                <p class="field-label">Checkbox and toggle</p>
+                <div class="sg-row">
+                  <label class="check"><input type="checkbox" checked />Show sthana numbers</label>
+                  <button class="toggle" type="button" aria-pressed="true">
+                    <svg class="icon toggle-check" aria-hidden="true">
+                      <use href="../assets/icons/icons.svg#i-check" /></svg
+                    >Drone
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ Tabs ============ -->
+          <section class="sg-section" aria-labelledby="sg-tabs">
+            <h2 id="sg-tabs">Tabs</h2>
+            <div class="tablist" role="tablist" aria-label="Example tabs">
+              <button
+                class="tab"
+                role="tab"
+                id="sg-tab-1"
+                aria-controls="sg-panel-1"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Learners
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="sg-tab-2"
+                aria-controls="sg-panel-2"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Parents
+              </button>
+              <button
+                class="tab"
+                role="tab"
+                id="sg-tab-3"
+                aria-controls="sg-panel-3"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Teachers
+              </button>
+            </div>
+            <div
+              class="tabpanel"
+              role="tabpanel"
+              id="sg-panel-1"
+              aria-labelledby="sg-tab-1"
+              tabindex="0"
+            >
+              <p>Arrow keys move between tabs. Home and End jump to the first and last.</p>
+            </div>
+            <div
+              class="tabpanel"
+              role="tabpanel"
+              id="sg-panel-2"
+              aria-labelledby="sg-tab-2"
+              tabindex="0"
+              hidden
+            >
+              <p>Practice at home is shown on screen, step by step.</p>
+            </div>
+            <div
+              class="tabpanel"
+              role="tabpanel"
+              id="sg-panel-3"
+              aria-labelledby="sg-tab-3"
+              tabindex="0"
+              hidden
+            >
+              <p>Settings can be shared with students as a link.</p>
+            </div>
+          </section>
+
+          <!-- ============ Cards, chips, steps ============ -->
+          <section class="sg-section" aria-labelledby="sg-cards">
+            <h2 id="sg-cards">Cards, chips and steps</h2>
+            <p class="sg-lead">
+              Cards group a tool or module. Lists and steps stay flat; not everything is a card.
+            </p>
+            <ul class="grid-auto" role="list">
+              <li class="card">
+                <svg class="card-icon" aria-hidden="true">
+                  <use href="../assets/icons/icons.svg#i-tala" />
+                </svg>
+                <h3 class="card-title">Tala trainer</h3>
+                <p class="card-text">A card describing a tool.</p>
+                <p class="card-status"><span class="chip">In preparation</span></p>
+              </li>
+              <li>
+                <a class="card" href="#sg-cards">
+                  <svg class="card-icon" aria-hidden="true">
+                    <use href="../assets/icons/icons.svg#i-book" />
+                  </svg>
+                  <span class="card-title">Linked card</span>
+                  <span class="card-text">The whole card is one link.</span>
+                  <span class="card-status"><span class="chip chip-success">Ready</span></span>
+                </a>
+              </li>
+            </ul>
+            <ol class="steps page-section-tight" role="list">
+              <li class="step">
+                <span class="step-number" aria-hidden="true">1</span>
+                <div>
+                  <h3 class="step-title">A numbered step</h3>
+                  <p class="step-text">Numbers only for real sequences.</p>
+                </div>
+                <span class="step-meta">2 min</span>
+              </li>
+            </ol>
+          </section>
+
+          <!-- ============ Dialog ============ -->
+          <section class="sg-section" aria-labelledby="sg-dialog">
+            <h2 id="sg-dialog">Dialog</h2>
+            <p class="sg-lead">
+              Native dialog: focus stays inside, Escape closes it, focus returns to the button.
+            </p>
+            <button class="btn btn-secondary" type="button" data-dialog-open="sg-example-dialog">
+              Open a dialog
+            </button>
+          </section>
+
+          <!-- ============ Music components ============ -->
+          <section class="sg-section" aria-labelledby="sg-music">
+            <h2 id="sg-music">Music components</h2>
+            <p class="sg-lead">
+              Notation, tala, sruti, tempo and audio controls look and behave the same in every
+              module.
+            </p>
+
+            <h3 class="sg-label">Notation conventions</h3>
+            <div class="sg-panel notation">
+              <p class="notation-line">
+                <span class="notation-label">Conventions</span>
+                <span class="notation-swaras">
+                  <span class="sw">S</span><span class="sw">R<sub>2</sub></span
+                  ><span class="barline" aria-hidden="true">|</span
+                  ><span class="sw is-upper">S</span><span class="sw is-lower">N<sub>3</sub></span
+                  ><span class="barline" aria-hidden="true">|</span><span class="sw">P</span
+                  ><span class="sw is-karvai">,</span><span class="sw is-on">M<sub>1</sub></span
+                  ><span class="barline" aria-hidden="true">‖</span>
+                </span>
+              </p>
+            </div>
+            <p class="field-hint page-section-tight">
+              Sthana number as a subscript; dot above for the upper octave, below for the lower;
+              comma for a karvai; single bar between angas, double bar at the end; kumkum for the
+              swara now sounding.
+            </p>
+
+            <div class="sg-grid-2 page-section-tight">
+              <div>
+                <h3 class="sg-label">Swara picker</h3>
+                <ul
+                  class="swara-picker"
+                  role="list"
+                  data-swara-picker
+                  data-semitones="0,1,4,5,7,8,11"
+                  data-sthanas=",1,3,1,,1,3"
+                  data-sruti-source="sg-sruti"
+                  aria-label="Mayamalavagowla swaras"
+                ></ul>
+                <p class="field-hint page-section-tight">
+                  Tap a swara to hear it at the selected sruti.
+                </p>
+              </div>
+              <div class="sruti">
+                <label class="field-label" for="sg-sruti">Sruti selection</label>
+                <select id="sg-sruti" class="select" data-sruti-select></select>
+                <p class="field-hint">Twelve kattai settings from 1 (C) to 7 (B).</p>
+              </div>
+            </div>
+
+            <h3 class="sg-label page-section-tight">Player (calm tone)</h3>
+            <section
+              id="sg-player"
+              class="player"
+              aria-label="Example player"
+              data-player
+              data-exercise="../assets/data/demo/mayamalavagowla-scale.json"
+              data-tala="adi"
+              data-store="styleguide"
+              data-loop
+              data-space
+            >
+              <div class="player-band">
+                <div class="hand" data-hand>
+                  <div>
+                    <p class="hand-action" data-action>Ready</p>
+                    <p class="hand-sub" data-count>Press Start</p>
+                    <p class="hand-sub" data-avartanam></p>
+                  </div>
+                </div>
+                <div class="tala" data-tala-strip></div>
+                <button class="btn-start btn" type="button" data-start aria-pressed="false">
+                  <svg class="icon icon-play" aria-hidden="true">
+                    <use href="../assets/icons/icons.svg#i-play" />
+                  </svg>
+                  <svg class="icon icon-stop" aria-hidden="true">
+                    <use href="../assets/icons/icons.svg#i-stop" />
+                  </svg>
+                  <span data-label>Start</span>
+                </button>
+              </div>
+              <div class="player-sheet notation" data-notation></div>
+              <div class="player-controls">
+                <div class="field field-tempo">
+                  <label class="field-label" for="sg-tempo">Tempo</label>
+                  <div class="tempo-row">
+                    <button class="icon-btn" type="button" data-tempo-step="-2" aria-label="Slower">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="../assets/icons/icons.svg#i-minus" />
+                      </svg>
+                    </button>
+                    <input
+                      id="sg-tempo"
+                      class="slider"
+                      type="range"
+                      data-tempo
+                      aria-describedby="sg-tempo-value"
+                    />
+                    <button class="icon-btn" type="button" data-tempo-step="2" aria-label="Faster">
+                      <svg class="icon" aria-hidden="true">
+                        <use href="../assets/icons/icons.svg#i-plus" />
+                      </svg>
+                    </button>
+                    <output id="sg-tempo-value" class="tempo-value" for="sg-tempo" data-tempo-out
+                      >60 bpm</output
+                    >
+                  </div>
+                </div>
+                <div class="field sruti">
+                  <label class="field-label" for="sg-player-sruti">Sruti</label>
+                  <select id="sg-player-sruti" class="select" data-sruti></select>
+                  <div class="sruti-fine">
+                    <label class="field-hint" for="sg-fine">Fine tuning</label>
+                    <input
+                      id="sg-fine"
+                      class="slider"
+                      type="range"
+                      data-sruti-fine
+                      aria-describedby="sg-fine-value"
+                    />
+                    <output id="sg-fine-value" class="field-hint" for="sg-fine" data-sruti-fine-out
+                      >0 cents</output
+                    >
+                  </div>
+                </div>
+                <fieldset class="field segmented">
+                  <legend class="field-label">Speed</legend>
+                  <label
+                    ><input type="radio" name="sg-speed" value="1" data-speed /><span
+                      >1st</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="sg-speed" value="2" data-speed /><span
+                      >2nd</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="sg-speed" value="1,2" data-speed /><span
+                      >1st, then 2nd</span
+                    ></label
+                  >
+                </fieldset>
+                <fieldset class="field">
+                  <legend class="field-label">Sound</legend>
+                  <div class="player-sounds">
+                    <button class="toggle" type="button" data-sound="click" aria-pressed="true">
+                      <svg class="icon toggle-check" aria-hidden="true">
+                        <use href="../assets/icons/icons.svg#i-check" /></svg
+                      >Tala
+                    </button>
+                    <button class="toggle" type="button" data-sound="notes" aria-pressed="true">
+                      <svg class="icon toggle-check" aria-hidden="true">
+                        <use href="../assets/icons/icons.svg#i-check" /></svg
+                      >Swaras
+                    </button>
+                    <button class="toggle" type="button" data-sound="drone" aria-pressed="false">
+                      <svg class="icon toggle-check" aria-hidden="true">
+                        <use href="../assets/icons/icons.svg#i-check" /></svg
+                      >Drone
+                    </button>
+                  </div>
+                </fieldset>
+              </div>
+              <p class="sr-only" data-status aria-live="polite"></p>
+            </section>
+
+            <h3 class="sg-label page-section-tight">
+              Player (playful tone, for children's modules)
+            </h3>
+            <section
+              id="sg-player-playful"
+              class="player"
+              aria-label="Example player, playful tone"
+              data-tone="playful"
+              data-player
+              data-exercise="../assets/data/demo/mayamalavagowla-scale.json"
+              data-tala="adi"
+              data-store="styleguide-playful"
+            >
+              <div class="player-band">
+                <div class="hand" data-hand>
+                  <div>
+                    <p class="hand-action" data-action>Ready</p>
+                    <p class="hand-sub" data-count>Press Start</p>
+                  </div>
+                </div>
+                <div class="tala" data-tala-strip></div>
+                <button class="btn-start btn" type="button" data-start aria-pressed="false">
+                  <svg class="icon icon-play" aria-hidden="true">
+                    <use href="../assets/icons/icons.svg#i-play" />
+                  </svg>
+                  <svg class="icon icon-stop" aria-hidden="true">
+                    <use href="../assets/icons/icons.svg#i-stop" />
+                  </svg>
+                  <span data-label>Start</span>
+                </button>
+              </div>
+              <div class="player-sheet notation" data-notation></div>
+              <p class="sr-only" data-status aria-live="polite"></p>
+            </section>
+          </section>
+
+          <footer class="site-footer">
+            <p>© 2026 VedhIQ Labs. All rights reserved.</p>
+            <ul role="list">
+              <li><a href="../">Home</a></li>
+            </ul>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Quick links">
+      <a class="tabbar-link" href="../">
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#i-home" /></svg
+        ><span>Home</span>
+      </a>
+      <button class="tabbar-start" type="button" data-player-start="sg-player" aria-pressed="false">
+        <svg class="icon icon-play" aria-hidden="true">
+          <use href="../assets/icons/icons.svg#i-play" />
+        </svg>
+        <svg class="icon icon-stop" aria-hidden="true">
+          <use href="../assets/icons/icons.svg#i-stop" />
+        </svg>
+        <span data-label>Start</span>
+      </button>
+      <button class="tabbar-link" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon theme-light-icon" aria-hidden="true">
+          <use href="../assets/icons/icons.svg#i-moon" />
+        </svg>
+        <svg class="icon theme-dark-icon" aria-hidden="true">
+          <use href="../assets/icons/icons.svg#i-sun" />
+        </svg>
+        <span>Theme</span>
+      </button>
+    </nav>
+
+    <dialog id="sg-example-dialog" class="dialog" aria-labelledby="sg-dialog-title">
+      <div class="dialog-head">
+        <h2 id="sg-dialog-title">Change the sruti?</h2>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close">
+          <svg class="icon" aria-hidden="true">
+            <use href="../assets/icons/icons.svg#i-close" />
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>The practice will stop, and start again at the new pitch when you press Start.</p>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" type="button" data-dialog-close>Cancel</button>
+        <button class="btn btn-primary" type="button" data-dialog-close>Change sruti</button>
+      </div>
+    </dialog>
+  </body>
+</html>

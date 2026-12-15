@@ -22,35 +22,67 @@ Homepage (index.html) ──► module cards and navigation, generated from modu
          Each module is independent and uses only assets/ and its own folder.
 ```
 
-## Current state (Phase 0)
+## Current state (design system, 2026-12-15)
 
-Phase 0 contains the foundation only: tooling, CI/CD, the content register and a placeholder
-homepage. The two original applications are **not** in the repository; see
+Phase 0 laid the foundation (tooling, CI/CD, content register). The site shell and design
+system are now in place; see [DESIGN.md](../DESIGN.md) for the visual and UX standards. The two
+original applications are **not** in the repository; their musical behaviour was re-implemented
+in `assets/js/core/` and is pinned by regression tests. See
 [CONTENT-REGISTER.md](CONTENT-REGISTER.md).
 
 ```
 carnatic-learning/
-├── index.html                 placeholder homepage
+├── index.html                 homepage: practice player, first steps, tools, course
+├── styleguide/                living catalogue of tokens and components (noindex)
+├── templates/module/          starting page for new modules (not deployed)
 ├── modules.json               module registry (empty)
-├── assets/css/site.css        site tokens and base styles
-├── assets/img/favicon.svg
+├── DESIGN.md                  design system: single source of truth
+├── assets/
+│   ├── css/                   tokens.css · base.css · components.css · layout.css
+│   ├── fonts/                 Baloo 2 and Atkinson Hyperlegible Next (+ OFL.txt)
+│   ├── icons/icons.svg        original icon sprite
+│   ├── img/favicon.svg
+│   ├── data/demo/             cleared demonstration exercise (CR-010)
+│   └── js/
+│       ├── app.js             starts components from data attributes
+│       ├── core/              theme-init · storage · sruti · tala · notation · scheduler · audio
+│       └── components/        player · tala-strip · hand · notation-view · sruti-select ·
+│                              swara-picker · tabs · dialog · theme-toggle
 ├── content-register.json      content rights register (enforced by tests)
-├── scripts/build-site.mjs     builds _site/ from the public allowlist
-├── scripts/serve.mjs          local server using the GitHub Pages sub-path
-├── tests/unit/                Vitest: content policy, build, server, hygiene
-├── tests/e2e/                 Playwright: desktop, iPhone, Android, tablet
+├── scripts/                   build-site, serve, visual-qa, licence check
+├── tests/unit/                Vitest: musical regression, design tokens and compliance,
+│                              content policy, build, server, hygiene
+├── tests/e2e/                 Playwright: homepage, keyboard, player timing, audits
 ├── docs/                      architecture, setup, deployment, content register
 ├── .github/workflows/         ci.yml, deploy-pages.yml
 ├── AGENTS.md, CLAUDE.md       permanent standards
 └── original-artifacts/        LOCAL ONLY, git-ignored (uncleared content)
 ```
 
+### Core library
+
+| File                 | Responsibility                                                          |
+| -------------------- | ----------------------------------------------------------------------- |
+| `core/sruti.js`      | Kattai table, Sa frequency, swara frequencies                           |
+| `core/tala.js`       | Talas, angas, per-count hand actions, speeds                            |
+| `core/notation.js`   | Parses exercises (karvai `,`, upper octave `'`), raga semitones         |
+| `core/scheduler.js`  | Builds the event list (lead-in, speeds, karvai) and the look-ahead loop |
+| `core/audio.js`      | Web Audio graph: master gain, volume buses, clicks, notes, drone        |
+| `core/storage.js`    | Namespaced `localStorage` (`vedhiq.carnatic.<module>.<key>`)            |
+| `core/theme-init.js` | Applies the saved theme before first paint (classic script)             |
+
+Components are configured by data attributes and started by `app.js`, so pages contain no
+inline script. `components/player.js` documents the player contract.
+
 ## Target structure
+
+Still to come (Phase 2 onwards): harmonium, violin and tanpura voices, a keyboard view, raga
+data and the modules themselves.
 
 ```
 assets/
-  fonts/baloo2/                self-hosted Baloo 2 + OFL.txt
-  css/      tokens.css · base.css · components.css · practice.css
+  fonts/                       self-hosted fonts + OFL.txt
+  css/      tokens.css · base.css · components.css · layout.css
   js/core/
     audio/  engine.js · scheduler.js · click.js · harmonium.js · violin.js · tanpura.js
     tala.js · hand.js · keyboard.js · notation.js · sruti.js · raga.js
@@ -67,7 +99,8 @@ A module:
 
 1. lives in `modules/<slug>/` and is reached by a relative link from the homepage;
 2. is registered in `modules.json` with its slug, title, description, level and status;
-3. uses the shared header and footer, and the design tokens;
+3. starts from `templates/module/index.html` and complies with [DESIGN.md](../DESIGN.md)
+   (shell, tokens, shared music components; section 10 lists the checks);
 4. stores settings only under `vedhiq.carnatic.<slug>.*` in `localStorage`;
 5. keeps all musical content in `data/` files, each covered by a `cleared` register entry;
 6. ships tests for its calculations (frequencies, tala counts, sequencing, timings);
@@ -109,3 +142,9 @@ against the original behaviour first.
 | D-009 | 2026-12-15 | Application code is proprietary (LICENSE, `UNLICENSED`); no open-source licence                  | Owner decision; musical content ownership recorded separately per item |
 | D-010 | 2026-12-15 | Pin GitHub Actions to commit SHAs; least-privilege permissions; licence and audit checks in CI   | Supply-chain hardening at zero cost                                    |
 | D-011 | 2026-12-15 | Modules run on original or cleared demonstration exercises until book-derived content is cleared | Keeps the site functional without publishing uncleared content         |
+| D-012 | 2026-12-15 | Design direction: Interactive Learning Studio, with the Academy syllabus table for course pages  | Owner choice from three prototypes; practice tool first                |
+| D-013 | 2026-12-15 | DESIGN.md is the single source of truth; tokens-only CSS and contrast are enforced by unit tests | One design for all modules; drift is caught before review              |
+| D-014 | 2026-12-15 | Children's modules use a `data-tone="playful"` modifier, not a separate theme                    | Same brand and colours; only shape, size and motion change             |
+| D-015 | 2026-12-15 | Components are plain ES modules started from data attributes, not custom elements                | Works with the strict CSP and without JavaScript-built page structure  |
+| D-016 | 2026-12-15 | The styleguide is deployed (with `noindex`); the module template is not                          | Reviewers and contributors see live components; templates are source   |
+| D-017 | 2026-12-15 | Musical behaviour re-implemented in `assets/js/core/` from the originals, pinned by tests        | Prototype values had drifted (tempo 40, gain 0.8, no lead-in)          |
