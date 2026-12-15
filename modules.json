@@ -1,0 +1,4 @@
+{
+  "$comment": "Module registry. The homepage and site navigation are generated from this list (Phase 1). A module may be listed only when all its content is cleared in content-register.json.",
+  "modules": []
+}

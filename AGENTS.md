@@ -1,0 +1,117 @@
+# AGENTS.md: permanent development standards
+
+These standards apply to every contributor, human or AI agent, working on the VedhIQ Labs
+Carnatic Learning platform. `CLAUDE.md` imports this file. When the two disagree, the stricter
+rule wins; raise the conflict with the project owner.
+
+## 1. Product
+
+- A free, static Carnatic music learning website hosted on GitHub Pages.
+- A central homepage, consistent navigation, reusable components and independent learning modules.
+- Must work on desktop, tablet, iPhone and Android, in portrait and landscape.
+
+## 2. Non-negotiables
+
+1. **Preserve existing functionality.** Never change musical notation, swara frequencies,
+   sruti calculations, tala and akshara counts, event timings or playback behaviour unless the
+   owner explicitly asks. Refactors must be behaviour-identical, proven by regression tests
+   written **before** the refactor.
+2. **Copyright first.** Do not assume content from books, recordings or websites is free to
+   redistribute. Every piece of third-party or source-derived content needs an entry in
+   `content-register.json` and `docs/CONTENT-REGISTER.md`. Content that is not `cleared` must
+   never be committed, pushed or deployed. Only the owner may mark content `cleared`.
+3. **Never push to `main`.** Work on a feature branch, open a pull request, and never merge
+   without the owner's approval.
+4. **Zero cost.** No paid services or dependencies. Hosting is GitHub Pages only.
+5. **No secrets.** Never commit credentials, tokens, API keys or `.env` files. Never put personal
+   data in requests to outside services.
+
+## 3. Architecture
+
+- Plain HTML, CSS and JavaScript ES modules. **No build step** for the site and **no React or
+  other heavy framework** unless the owner approves a demonstrated technical need.
+- **Relative paths only** in public pages (the site is served from `/carnatic-learning/`).
+- **Code and content are separate.** Musical content (notation, lyrics, raga data) lives in
+  data files, each covered by a content register entry.
+- Shared code lives in `assets/` (css, js/core, components). Each module in `modules/<slug>/`
+  is independent: removing one module must not break another.
+- Modules are registered in `modules.json`; navigation and the homepage are generated from it.
+- Browser storage keys are namespaced: `vedhiq.carnatic.<module>.<key>`.
+- No third-party network requests at runtime (fonts and libraries are self-hosted).
+- Each public page declares a Content-Security-Policy.
+- Only files in the allowlist in `scripts/build-site.mjs` are deployed.
+- Record significant decisions in `docs/ARCHITECTURE.md` (Decision log).
+
+## 4. Audio and mobile
+
+- Audio uses the Web Audio API and starts only from a user gesture (browser autoplay rules).
+- Respect browser audio restrictions. **Do not claim** that iPhone silent-switch, background or
+  lock-screen behaviour works unless it was verified on a real device; record what was tested.
+- Touch targets are at least 44 × 44 px. No horizontal page overflow. Notation must stay
+  readable in portrait and landscape.
+- Support older iOS Safari: provide fallbacks for newer CSS such as `light-dark()`.
+- Respect `prefers-reduced-motion` and `prefers-color-scheme`.
+
+## 5. Testing
+
+Run `npm run check` before every commit. It runs ESLint, Prettier, Vitest and Playwright.
+
+Tests must cover, as the matching features arrive:
+
+- swara frequencies and sruti calculations;
+- tala counts and akshara calculations;
+- exercise sequencing, playback event timings and tempo calculations;
+- audio start, pause/resume and stop;
+- navigation, and storage isolation between modules;
+- content policy (no uncleared content committable or deployable).
+
+GitHub Actions runs the same checks on every pull request and before every production deploy.
+
+## 6. Git and deployment
+
+- One feature branch per change: `feature/<short-name>`, or `fix/<short-name>` for fixes.
+- Descriptive commit messages: an imperative summary line plus a body that explains why.
+- Pull requests use `.github/pull_request_template.md`.
+- Merging to `main` (with owner approval) deploys automatically to GitHub Pages.
+- Rollback: revert the merge commit through a pull request.
+
+## 7. Dependencies
+
+- Dev-only, pinned to exact versions, and justified. There are no runtime dependencies.
+- Current set: ESLint, @eslint/js, globals, Prettier, Vitest, Playwright.
+- Run `npm audit` and `npm run licenses` when adding or upgrading a dependency, and update
+  `THIRD-PARTY-NOTICES.md` in the same pull request.
+- GitHub Actions are pinned to full commit SHAs with a version comment. Workflows use
+  least-privilege `permissions` (`contents: read` by default) and `persist-credentials: false`.
+
+## 8. Ownership and licensing
+
+- **Application code is proprietary to VedhIQ Labs** (see `LICENSE`). Never add an MIT,
+  Apache, GPL or any other open-source licence to it, and never copy code under a licence
+  that would require one. `package.json` stays `"license": "UNLICENSED"`.
+- **Musical content ownership is recorded separately**, per item, in the content register
+  (`domain: musical-content`). Owning the code does not imply owning the music.
+- **Third-party software and fonts** keep their own licences; list them in
+  `THIRD-PARTY-NOTICES.md`, and ship required licence files (for example a font's `OFL.txt`)
+  next to the asset.
+- Use original, public-domain or appropriately licensed content only. Where book-derived
+  content is not cleared, keep modules working with original demonstration exercises.
+
+## 9. Documentation
+
+Update the matching documents with every feature:
+
+- `docs/ARCHITECTURE.md`: structure, module contract, decisions
+- `docs/SETUP.md`: local development
+- `docs/DEPLOYMENT.md`: CI, Pages and release process
+- `docs/CONTENT-REGISTER.md` and `content-register.json`: content and rights
+- `README.md`: overview and links
+
+## 10. Definition of done
+
+- Behaviour preserved, and regression tests pass.
+- `npm run check` is green locally and in CI.
+- Layout checked at phone, tablet and desktop sizes, in both orientations.
+- Content register updated; no uncleared content in the diff.
+- Documentation updated.
+- A pull request is open and awaiting owner approval.

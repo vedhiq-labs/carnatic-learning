@@ -1,0 +1,12 @@
+# Normalise line endings so Windows, macOS and Linux contributors produce identical files.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.wav binary

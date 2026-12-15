@@ -1,0 +1,37 @@
+Copyright (c) 2026 VedhIQ Labs. All rights reserved.
+
+PROPRIETARY APPLICATION CODE
+
+The application code in this repository is the proprietary property of VedhIQ Labs. This
+includes the source code, page structure, styles, scripts, tests, build and deployment
+configuration, and documentation written for this project.
+
+No licence is granted. You may not copy, modify, merge, publish, distribute, sublicense,
+sell, host or create derivative works of the application code, in whole or in part, without
+prior written permission from VedhIQ Labs.
+
+The source code is publicly visible because the repository is public. Public visibility does
+not grant any right to use it, apart from the limited rights that GitHub's Terms of Service
+give other GitHub users: viewing the repository and forking it on GitHub.
+
+USING THE WEBSITE
+
+Anyone may use the published website at https://vedhiq-labs.github.io/carnatic-learning/ for
+personal learning and practice. This does not grant any right to the underlying code.
+
+WHAT THIS NOTICE DOES NOT COVER
+
+This notice covers only the application code owned by VedhIQ Labs. It does not cover:
+
+  * Musical content (notation, sahitya/lyrics, compositions, recordings and derived data).
+    Its ownership and licensing are recorded separately, per item, in
+    docs/CONTENT-REGISTER.md and content-register.json. Third-party musical content belongs
+    to its respective rights holders.
+  * Third-party software and fonts, which remain under their own licences. See
+    THIRD-PARTY-NOTICES.md.
+
+For permission requests, contact VedhIQ Labs.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT
+SHALL VEDHIQ LABS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF
+THE SOFTWARE OR WEBSITE.
