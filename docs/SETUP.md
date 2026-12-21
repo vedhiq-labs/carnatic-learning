@@ -35,6 +35,36 @@ npx playwright install chromium webkit
 The local server deliberately uses the same `/carnatic-learning/` sub-path as GitHub Pages, so
 a page that only works at the domain root fails locally too.
 
+Locally, Playwright runs two workers. On the Windows development PC, loopback connections can
+stall for 10 s while several browsers launch at once, which made parallel runs time out; this
+is a machine issue, not a site issue. CI uses Playwright's default.
+
+## Design system
+
+[DESIGN.md](../DESIGN.md) is the single source of truth for visual and UX standards. With the
+server running, the styleguide is at http://127.0.0.1:4173/carnatic-learning/styleguide/. New
+modules start from `templates/module/index.html`.
+
+| Command             | What it does                                                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run qa:visual` | Builds the site, screenshots the homepage and styleguide at 390, 768, 1024, 1440 and 1920 px in light and dark (also while playing, and with the dialog open), and audits contrast, targets, overflow and errors |
+
+Screenshots and `report.md` go to `design/screenshots/site/` (git-ignored). The command exits
+with an error when the audit finds problems; look at the screenshots as well.
+
+## Design prototypes
+
+`design/prototypes/` holds the three homepage directions reviewed on 2026-12-15 (Studio was
+chosen). It is git-ignored because the fonts of the directions not chosen (CR-011 to CR-013) are
+`pending-review`, and it is never deployed.
+
+| Command                | What it does                                                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run design`       | Serves `design/` at http://127.0.0.1:4173/carnatic-learning/prototypes/index.html                                                      |
+| `npm run design:shots` | Screenshots every prototype at 390, 768, 1024, 1440 and 1920 px in both themes, and audits them for overflow, contrast and target size |
+
+Screenshots and the audit report go to `design/screenshots/` (also git-ignored).
+
 ## Licence check
 
 `npm run licenses` reads `package-lock.json`, prints a count of dependency licences, and fails

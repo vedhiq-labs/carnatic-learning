@@ -67,8 +67,15 @@ export function startServer({ root, port }) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = resolve(fileURLToPath(new URL('..', import.meta.url)), '_site');
+  // Optional argument: folder to serve, relative to the repository (default _site).
+  // Only _site and design are accepted, so private folders can never be served.
+  const dir = process.argv[2] ?? '_site';
+  if (!['_site', 'design'].includes(dir)) {
+    console.error(`Refusing to serve "${dir}". Use _site or design.`);
+    process.exit(1);
+  }
+  const root = resolve(fileURLToPath(new URL('..', import.meta.url)), dir);
   const port = Number(process.env.PORT) || 4173;
   await startServer({ root, port });
-  console.log(`Serving _site/ at http://127.0.0.1:${port}${BASE_PATH}`);
+  console.log(`Serving ${dir}/ at http://127.0.0.1:${port}${BASE_PATH}`);
 }

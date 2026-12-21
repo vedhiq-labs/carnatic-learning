@@ -10,15 +10,27 @@ Musical content is tracked separately in the
 
 Files in this section are deployed to GitHub Pages and must keep their licence notices.
 
-| Component         | Version | Licence | Status |
-| ----------------- | ------- | ------- | ------ |
-| _None at present_ |         |         |        |
+| Font                       | Author                       | Files                                       | Licence     | Register |
+| -------------------------- | ---------------------------- | ------------------------------------------- | ----------- | -------- |
+| Baloo 2                    | Ek Type                      | `assets/fonts/baloo2/` (+ `OFL.txt`)        | SIL OFL 1.1 | CR-008   |
+| Atkinson Hyperlegible Next | Braille Institute of America | `assets/fonts/atkinson-next/` (+ `OFL.txt`) | SIL OFL 1.1 | CR-014   |
 
-Planned for Phase 1:
+Both are Latin-subset woff2 files downloaded from Google Fonts and served from this site; the
+browser makes no request to Google. The icons in `assets/icons/icons.svg` are original
+VedhIQ Labs artwork.
 
-| Component | Author  | Licence     | Notes                                                                       |
-| --------- | ------- | ----------- | --------------------------------------------------------------------------- |
-| Baloo 2   | Ek Type | SIL OFL 1.1 | To be self-hosted in `assets/fonts/baloo2/` with its `OFL.txt` alongside it |
+## Design prototypes (local review only, not deployed)
+
+`design/prototypes/fonts/` (git-ignored) holds the fonts of the three design directions
+reviewed on 2026-12-15, each with its licence text. They are not in the build allowlist.
+
+| Font                       | Author                       | Licence     | Register |
+| -------------------------- | ---------------------------- | ----------- | -------- |
+| Rozha One                  | Indian Type Foundry          | SIL OFL 1.1 | CR-011   |
+| Hind                       | Indian Type Foundry          | SIL OFL 1.1 | CR-012   |
+| IBM Plex Sans              | IBM                          | SIL OFL 1.1 | CR-013   |
+| Baloo 2                    | Ek Type                      | SIL OFL 1.1 | CR-008   |
+| Atkinson Hyperlegible Next | Braille Institute of America | SIL OFL 1.1 | CR-014   |
 
 ## Development tools only (not distributed)
 

@@ -9,33 +9,525 @@
     />
     <meta
       name="description"
-      content="VedhIQ Labs Carnatic music learning: interactive practice tools for swaras, talas, varisais and varnams."
+      content="VedhIQ Labs Carnatic music learning: interactive practice for swaras and tala, with a drone tuned to your sruti."
     />
     <meta name="color-scheme" content="light dark" />
     <title>Carnatic Learning · VedhIQ Labs</title>
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <script src="assets/js/core/theme-init.js"></script>
+    <link
+      rel="preload"
+      href="assets/fonts/baloo2/baloo2-400-800.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/atkinson-next/atkinson-next-400-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <script type="module" src="assets/js/app.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap">
-        <p class="brand">VedhIQ Labs</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="app">
+      <header class="rail">
+        <a class="brand" href="./" aria-label="Carnatic Learning by VedhIQ Labs, home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect class="brand-tile" width="40" height="40" rx="11" />
+            <circle class="brand-dot" cx="20" cy="20" r="8.5" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Carnatic Learning</span>
+            <span class="brand-by">VedhIQ Labs</span>
+          </span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-list" role="list">
+            <li>
+              <a class="nav-link" href="./" aria-current="page">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-home" /></svg
+                >Home
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#practice">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-play" /></svg
+                >Practice
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#course">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-path" /></svg
+                >Course
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="#tools">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-sliders" /></svg
+                >Tools
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="rail-foot">
+          <button
+            class="btn btn-secondary rail-theme"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+          >
+            <svg class="icon theme-light-icon" aria-hidden="true">
+              <use href="assets/icons/icons.svg#i-moon" />
+            </svg>
+            <svg class="icon theme-dark-icon" aria-hidden="true">
+              <use href="assets/icons/icons.svg#i-sun" />
+            </svg>
+            <span data-theme-text>Dark theme</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="main" tabindex="-1">
+        <div class="page">
+          <section aria-labelledby="welcome-title">
+            <h1 id="welcome-title">Ready to practise?</h1>
+            <p class="page-intro">
+              Free Carnatic music practice from VedhIQ Labs. Choose who is practising, then press
+              Start. The tala, sruti and tempo are set for you.
+            </p>
+            <fieldset class="profiles" aria-describedby="profiles-hint">
+              <legend class="sr-only">Who is practising?</legend>
+              <label class="profile">
+                <input
+                  type="radio"
+                  name="profile"
+                  value="child"
+                  data-preset-for="player"
+                  data-preset-tempo="50"
+                  data-preset-speed="1"
+                  data-preset-tone="playful"
+                  data-label="a child"
+                />
+                <span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-child" /></svg
+                  >A child, with a parent</span
+                >
+              </label>
+              <label class="profile">
+                <input
+                  type="radio"
+                  name="profile"
+                  value="beginner"
+                  data-preset-for="player"
+                  data-preset-tempo="60"
+                  data-preset-speed="1"
+                  data-label="a beginner"
+                />
+                <span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-learner" /></svg
+                  >Adult beginner</span
+                >
+              </label>
+              <label class="profile">
+                <input
+                  type="radio"
+                  name="profile"
+                  value="musician"
+                  data-preset-for="player"
+                  data-preset-tempo="80"
+                  data-preset-speed="1,2"
+                  data-label="a musician"
+                />
+                <span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-musician" /></svg
+                  >Musician</span
+                >
+              </label>
+              <label class="profile">
+                <input
+                  type="radio"
+                  name="profile"
+                  value="teacher"
+                  data-preset-for="player"
+                  data-preset-tempo="60"
+                  data-preset-speed="1"
+                  data-label="a class"
+                />
+                <span
+                  ><svg class="icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-teacher" /></svg
+                  >Teaching a class</span
+                >
+              </label>
+            </fieldset>
+            <p id="profiles-hint" class="sr-only">Each choice sets a starting tempo and speed.</p>
+          </section>
+
+          <section
+            id="player"
+            class="player page-section-tight"
+            aria-labelledby="practice"
+            data-player
+            data-exercise="assets/data/demo/mayamalavagowla-scale.json"
+            data-tala="adi"
+            data-store="home"
+            data-loop
+            data-space
+          >
+            <h2 id="practice" class="sr-only">Practice: Mayamalavagowla in Adi tala</h2>
+            <div class="player-band">
+              <div class="hand" data-hand>
+                <div>
+                  <p class="hand-action" data-action>Ready</p>
+                  <p class="hand-sub" data-count>Press Start</p>
+                  <p class="hand-sub" data-avartanam></p>
+                </div>
+              </div>
+              <div class="tala" data-tala-strip></div>
+              <button class="btn-start btn" type="button" data-start aria-pressed="false">
+                <svg class="icon icon-play" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-play" />
+                </svg>
+                <svg class="icon icon-stop" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-stop" />
+                </svg>
+                <span data-label>Start</span>
+              </button>
+            </div>
+
+            <div class="player-sheet notation" data-notation>
+              <noscript
+                >The practice player needs JavaScript to show the notation and play sound.</noscript
+              >
+            </div>
+
+            <div class="player-controls">
+              <div class="field field-tempo">
+                <label class="field-label" for="tempo">Tempo</label>
+                <div class="tempo-row">
+                  <button class="icon-btn" type="button" data-tempo-step="-2" aria-label="Slower">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-minus" />
+                    </svg>
+                  </button>
+                  <input
+                    id="tempo"
+                    class="slider"
+                    type="range"
+                    data-tempo
+                    aria-describedby="tempo-value"
+                  />
+                  <button class="icon-btn" type="button" data-tempo-step="2" aria-label="Faster">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-plus" />
+                    </svg>
+                  </button>
+                  <output id="tempo-value" class="tempo-value" for="tempo" data-tempo-out
+                    >60 bpm</output
+                  >
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="sruti">Sruti</label>
+                <select id="sruti" class="select" data-sruti></select>
+              </div>
+              <fieldset class="field segmented">
+                <legend class="field-label">Speed</legend>
+                <label
+                  ><input type="radio" name="speed" value="1" data-speed /><span>1st</span></label
+                >
+                <label
+                  ><input type="radio" name="speed" value="2" data-speed /><span>2nd</span></label
+                >
+                <label
+                  ><input type="radio" name="speed" value="1,2" data-speed /><span
+                    >1st, then 2nd</span
+                  ></label
+                >
+              </fieldset>
+              <fieldset class="field">
+                <legend class="field-label">Sound</legend>
+                <div class="player-sounds">
+                  <button class="toggle" type="button" data-sound="click" aria-pressed="true">
+                    <svg class="icon toggle-check" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-check" /></svg
+                    >Tala
+                  </button>
+                  <button class="toggle" type="button" data-sound="notes" aria-pressed="true">
+                    <svg class="icon toggle-check" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-check" /></svg
+                    >Swaras
+                  </button>
+                  <button class="toggle" type="button" data-sound="drone" aria-pressed="false">
+                    <svg class="icon toggle-check" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-check" /></svg
+                    >Drone
+                  </button>
+                  <button class="toggle" type="button" data-sound="loop" aria-pressed="true">
+                    <svg class="icon toggle-check" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-check" /></svg
+                    >Repeat
+                  </button>
+                </div>
+              </fieldset>
+              <button class="btn btn-ghost player-help" type="button" data-dialog-open="tala-help">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons/icons.svg#i-info" /></svg
+                >How to keep Adi tala
+              </button>
+            </div>
+            <p class="sr-only" data-status aria-live="polite"></p>
+          </section>
+
+          <div class="split page-section">
+            <section id="first-steps" aria-labelledby="steps-title">
+              <div class="section-head">
+                <h2 id="steps-title">Your first ten minutes</h2>
+              </div>
+              <ol class="steps" role="list">
+                <li class="step">
+                  <span class="step-number" aria-hidden="true">1</span>
+                  <div>
+                    <h3 class="step-title">Find your Sa</h3>
+                    <p class="step-text">
+                      Turn on the drone and sing Sa until it feels steady. Change the sruti if it
+                      sits too high or low.
+                    </p>
+                  </div>
+                  <span class="step-meta">2 min</span>
+                </li>
+                <li class="step">
+                  <span class="step-number" aria-hidden="true">2</span>
+                  <div>
+                    <h3 class="step-title">Keep Adi tala</h3>
+                    <p class="step-text">
+                      Turn off Swaras and follow the hand: clap, three finger counts, then clap and
+                      wave twice.
+                    </p>
+                  </div>
+                  <span class="step-meta">3 min</span>
+                </li>
+                <li class="step">
+                  <span class="step-number" aria-hidden="true">3</span>
+                  <div>
+                    <h3 class="step-title">Sing up and down</h3>
+                    <p class="step-text">
+                      Sing the arohanam and avarohanam with the swaras, in first speed and then
+                      second.
+                    </p>
+                  </div>
+                  <span class="step-meta">5 min</span>
+                </li>
+              </ol>
+            </section>
+
+            <section id="tools" aria-labelledby="tools-title">
+              <div class="section-head">
+                <h2 id="tools-title">Tools</h2>
+              </div>
+              <ul class="grid-auto" role="list">
+                <li class="card">
+                  <svg class="card-icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-sruti" />
+                  </svg>
+                  <h3 class="card-title">Sruti and drone</h3>
+                  <p class="card-text">Twelve sruti settings, fine tuning and a tanpura drone.</p>
+                  <p class="card-status"><span class="chip">In preparation</span></p>
+                </li>
+                <li class="card">
+                  <svg class="card-icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-tala" />
+                  </svg>
+                  <h3 class="card-title">Tala trainer</h3>
+                  <p class="card-text">
+                    Each tala shown count by count, with clap, finger and wave.
+                  </p>
+                  <p class="card-status"><span class="chip">In preparation</span></p>
+                </li>
+                <li class="card">
+                  <svg class="card-icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-raga" />
+                  </svg>
+                  <h3 class="card-title">Raga scales</h3>
+                  <p class="card-text">Hear and see the swaras of each raga, at your sruti.</p>
+                  <p class="card-status"><span class="chip">In preparation</span></p>
+                </li>
+                <li class="card">
+                  <svg class="card-icon" aria-hidden="true">
+                    <use href="assets/icons/icons.svg#i-book" />
+                  </svg>
+                  <h3 class="card-title">Varisai and varnam practice</h3>
+                  <p class="card-text">
+                    Exercises that light up as they play, from first to fourth speed.
+                  </p>
+                  <p class="card-status"><span class="chip">In preparation</span></p>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <section id="course" class="page-section syllabus" aria-labelledby="course-title">
+            <div class="section-head">
+              <h2 id="course-title">The course</h2>
+              <p>
+                Three levels. Each covers voice, rhythm and repertoire side by side, so no skill
+                races ahead of the others. Lessons open here as they are ready.
+              </p>
+            </div>
+            <table class="syllabus-table">
+              <caption class="sr-only">
+                Course outline by level and skill
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Level</th>
+                  <th scope="col">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-sruti" /></svg
+                    >Swara and sruti
+                  </th>
+                  <th scope="col">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-tala" /></svg
+                    >Tala and laya
+                  </th>
+                  <th scope="col">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons/icons.svg#i-book" /></svg
+                    >Repertoire
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <span class="level-name">Foundation</span
+                    ><span class="level-sub">Grades 1 and 2</span>
+                  </th>
+                  <td data-label="Swara and sruti">
+                    Hold Sa against the drone. Learn the twelve swarasthanas by ear.
+                  </td>
+                  <td data-label="Tala and laya">
+                    Adi tala hand actions. Keep a steady count at 60 bpm.
+                  </td>
+                  <td data-label="Repertoire">
+                    Sarali and janta varisai in first and second speed.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="level-name">Developing</span
+                    ><span class="level-sub">Grades 3 to 5</span>
+                  </th>
+                  <td data-label="Swara and sruti">
+                    First gamakas. Recognise a raga from its arohanam.
+                  </td>
+                  <td data-label="Tala and laya">The seven alankaram talas, in three speeds.</td>
+                  <td data-label="Repertoire">
+                    Dhattu varisai, alankarams and the first geethams.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="level-name">Advanced</span
+                    ><span class="level-sub">Grades 6 to 8</span>
+                  </th>
+                  <td data-label="Swara and sruti">
+                    Characteristic phrases and gamakas of each raga.
+                  </td>
+                  <td data-label="Tala and laya">
+                    Chowkam and madhyama kala. Starting off the beat.
+                  </td>
+                  <td data-label="Repertoire">Swarajathis and Adi tala varnams.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <footer class="site-footer">
+            <p>
+              © 2026 VedhIQ Labs. All rights reserved. Notation and lyrics are published only when
+              we hold the rights to do so.
+            </p>
+            <ul role="list">
+              <li><a href="styleguide/">Design system</a></li>
+            </ul>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Quick links">
+      <a class="tabbar-link" href="./" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-home" /></svg
+        ><span>Home</span>
+      </a>
+      <a class="tabbar-link" href="#course">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-path" /></svg
+        ><span>Course</span>
+      </a>
+      <button class="tabbar-start" type="button" data-player-start="player" aria-pressed="false">
+        <svg class="icon icon-play" aria-hidden="true">
+          <use href="assets/icons/icons.svg#i-play" />
+        </svg>
+        <svg class="icon icon-stop" aria-hidden="true">
+          <use href="assets/icons/icons.svg#i-stop" />
+        </svg>
+        <span data-label>Start</span>
+      </button>
+      <a class="tabbar-link" href="#tools">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-sliders" /></svg
+        ><span>Tools</span>
+      </a>
+      <button class="tabbar-link" type="button" data-theme-toggle aria-pressed="false">
+        <svg class="icon theme-light-icon" aria-hidden="true">
+          <use href="assets/icons/icons.svg#i-moon" />
+        </svg>
+        <svg class="icon theme-dark-icon" aria-hidden="true">
+          <use href="assets/icons/icons.svg#i-sun" />
+        </svg>
+        <span>Theme</span>
+      </button>
+    </nav>
+
+    <dialog id="tala-help" class="dialog" aria-labelledby="tala-help-title">
+      <div class="dialog-head">
+        <h2 id="tala-help-title">How to keep Adi tala</h2>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-close" /></svg>
+        </button>
       </div>
-    </header>
-    <main class="wrap">
-      <section class="hero" aria-labelledby="title">
-        <h1 id="title">Carnatic Learning</h1>
-        <p class="lede">
-          Interactive practice for Carnatic music: tala with hand actions, swaras that light up as
-          they sound, and a drone tuned to your sruti.
-        </p>
-        <p class="status" role="status">Practice modules are being prepared. Check back soon.</p>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>&copy; VedhIQ Labs</p>
+      <div class="dialog-body">
+        <p>Adi tala has eight counts in three groups, called angas.</p>
+        <ol>
+          <li>
+            <strong>Laghu, counts 1 to 4:</strong> clap, then touch your little, ring and middle
+            fingers to your palm.
+          </li>
+          <li><strong>Dhrutam, counts 5 and 6:</strong> clap, then wave (turn your palm up).</li>
+          <li><strong>Dhrutam, counts 7 and 8:</strong> clap, then wave.</li>
+        </ol>
+        <p class="muted">Keyboard: press Space to start and stop.</p>
       </div>
-    </footer>
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="button" data-dialog-close>Got it</button>
+      </div>
+    </dialog>
   </body>
 </html>

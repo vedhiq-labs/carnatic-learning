@@ -11,6 +11,9 @@
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "serve": "node scripts/build-site.mjs && node scripts/serve.mjs",
+    "design": "node scripts/serve.mjs design",
+    "design:shots": "node scripts/visual-qa.mjs prototypes",
+    "qa:visual": "node scripts/visual-qa.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
