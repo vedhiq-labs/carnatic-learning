@@ -204,18 +204,18 @@ Two AI agents work in parallel under the owner's direction (decisions D-020 and 
 ### How these rules are enforced
 
 Most of the rules above are **procedural**: the agents follow them because this file says
-so. Do not describe a rule as enforced unless it appears in the second or third column below
-and was verified. Both agents act through the owner's GitHub identity, so GitHub cannot tell
+so. Do not describe a rule as enforced unless a guard or GitHub column below shows it and it
+was verified. Both agents act through the owner's GitHub identity, so GitHub cannot tell
 an agent's action from the owner's.
 
-| Restriction                               | Procedural (this file) | Local guard: Claude Code (`.claude/settings.json`)                           | Local guard: Codex (`merge-guard.rules`, D-027)                                      | GitHub-enforced (verified 2026-12-22)                                                                         |
+| Restriction                               | Procedural (this file) | Local guard: Claude Code (`.claude/settings.json`)                           | Local guard: Codex (`merge-guard.rules`, D-027)                                      | GitHub-enforced (read back from the GitHub API, 2026-12-22)                                                   |
 | ----------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | No merging pull requests                  | Both agents            | `gh pr merge` denied in Bash and PowerShell (live-tested)                    | `gh pr merge` forbidden (rule-tested)                                                | **No.** Anyone with the owner's token can merge once CI passes                                                |
 | No running the deploy workflow            | Both agents            | `gh workflow run` denied in both tools (live-tested)                         | `gh workflow run/enable/disable` forbidden (rule-tested)                             | Partly: deploy jobs and the `github-pages` environment accept only `main`; a manual run only redeploys `main` |
 | No direct pushes to `main`                | Both agents            | Prefix rules for common forms (configured, not tested)                       | Common forms forbidden, other pushes prompt (rule-tested)                            | **Yes:** pull request and passing CI required                                                                 |
-| No direct pushes to `feature/phase-2`     | Both agents            | Prefix rules for common forms (configured, not tested)                       | Common forms forbidden, other pushes prompt (rule-tested)                            | Passing CI required. Pull request: approved (D-026), **not yet applied**                                      |
+| No direct pushes to `feature/phase-2`     | Both agents            | Prefix rules for common forms (configured, not tested)                       | Common forms forbidden, other pushes prompt (rule-tested)                            | **Yes:** pull request and passing CI required (D-026)                                                         |
 | No force pushes                           | Both agents            | Prefix rules (configured, not tested)                                        | Flag-first forms forbidden, others prompt (rule-tested)                              | **Yes** on `main` and `feature/phase-2`                                                                       |
-| No deleting shared branches               | Both agents            | `git push origin --delete` denied (configured, not tested)                   | Forbidden (rule-tested)                                                              | `main`: **yes**. `feature/phase-2`: approved (D-026), **not yet applied**                                     |
+| No deleting shared branches               | Both agents            | `git push origin --delete` denied (configured, not tested)                   | Forbidden (rule-tested)                                                              | **Yes** on `main` and `feature/phase-2` (D-026)                                                               |
 | No changes to settings, rulesets, secrets | Both agents            | `gh repo edit`, `gh secret`, `gh api` DELETE denied (configured, not tested) | `gh repo edit`, `gh secret`, `gh variable` forbidden; `gh api` prompts (rule-tested) | **No** (the owner's token has admin rights)                                                                   |
 | Ownership, contracts, scope, budget       | Both agents            | None                                                                         | None                                                                                 | None; review by the other agent and the owner                                                                 |
 
@@ -227,5 +227,8 @@ merge guard") and runs the live test there.
 - Both local guards match command prefixes. They prevent accidents. They are **not** a
   security boundary: another command form, a script, a different permission mode or a bypass
   flag (`--dangerously-bypass-approvals-and-sandbox`, ignoring rules) gets around them.
-- Owner approval of every merge is the control that matters, and it is procedural. When the
-  owner applies D-026, update the GitHub column after checking the effective rules.
+- Owner approval of every merge is the control that matters, and it is procedural. After any
+  ruleset change, read the effective rules back
+  (`gh api repos/vedhiq-labs/carnatic-learning/rules/branches/<branch>`) before updating the
+  GitHub column. Both rulesets have no bypass actors; pull requests need 0 approvals, so
+  "pull request required" does not mean "owner approved".

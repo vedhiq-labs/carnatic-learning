@@ -17,7 +17,7 @@ Status values: **Not started**, **In progress**, **In review** (pull request ope
 | G-4  | Codex  | Test isolation per worktree: `PORT` from the environment, no server reuse                                    | —          | Done (PR #3)                                                                    |
 | G-5  | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                        | G-2        | Not started                                                                     |
 | G-6  | Owner  | Worktrees and `feature/phase-2` ruleset (CI required, no force pushes)                                       | —          | Done (D-023)                                                                    |
-| G-6a | Owner  | Ruleset on `feature/phase-2`: also require a pull request and block deletion                                 | —          | Approved 2026-12-22 (D-026); the owner applies it manually                      |
+| G-6a | Owner  | Ruleset on `feature/phase-2`: also require a pull request and block deletion                                 | —          | Done 2026-12-22 (D-026), applied by the owner, verified                         |
 | G-6b | Owner  | Codex merge guard: install `.codex/rules/merge-guard.rules` in the user Codex configuration and live-test it | G-2        | Approved 2026-12-22 (D-027); rules file and instructions in G-2; owner installs |
 
 ### Review findings carried forward
