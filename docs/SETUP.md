@@ -1,5 +1,13 @@
 # Local development setup
 
+## Concurrent worktrees
+
+Playwright starts its own server and fails if the port is occupied. Use a separate
+PowerShell session per worktree and set `$env:PORT = '4174'` before `npm run check`
+in the Codex worktree. Leave 4173 (the default) for the other checkout. A manual
+`npm run serve` also uses PORT, so stop it or choose another free port for tests.
+Use `Remove-Item Env:PORT` to restore the default in that session.
+
 ## Prerequisites
 
 | Tool            | Version               | Notes                                                     |
@@ -35,9 +43,11 @@ npx playwright install chromium webkit
 The local server deliberately uses the same `/carnatic-learning/` sub-path as GitHub Pages, so
 a page that only works at the domain root fails locally too.
 
-Locally, Playwright runs two workers. On the Windows development PC, loopback connections can
-stall for 10 s while several browsers launch at once, which made parallel runs time out; this
-is a machine issue, not a site issue. CI uses Playwright's default.
+Locally, Playwright runs two workers. CI uses Playwright's default. If browser tests time
+out intermittently on Windows, compare with `npm run test:e2e -- --workers=1` on the same
+port after the first run finishes. This reduces concurrent browser launches while keeping
+the same projects, assertions and timeouts. Record the failing test and navigation URL
+before rerunning, since Playwright replaces its test results on the next run.
 
 ## Design system
 
