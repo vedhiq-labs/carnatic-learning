@@ -1,17 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+const PORT = Number(process.env.PORT ?? 4173);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error('PORT must be an integer from 1 to 65535');
+}
 
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  // Locally, two workers. On the Windows development PC every loopback
-  // connection (to this server and to unrelated ones) can stall for exactly
-  // 10 s while several browsers launch at once; an independent probe measured
-  // this on 2026-12-15, so it is outside the site. One or two workers avoid it.
-  // CI keeps Playwright's default.
+  // Limit concurrent browser launches locally. See docs/SETUP.md for
+  // diagnosing intermittent Windows timeouts with a single worker.
   workers: process.env.CI ? undefined : 2,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
@@ -30,7 +30,8 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/build-site.mjs && node scripts/serve.mjs',
     url: `http://127.0.0.1:${PORT}/carnatic-learning/`,
-    reuseExistingServer: !process.env.CI,
+    // An existing server may be serving a different worktree.
+    reuseExistingServer: false,
     env: { PORT: String(PORT) },
   },
 });
