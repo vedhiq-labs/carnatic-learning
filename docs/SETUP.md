@@ -106,3 +106,43 @@ after merge. Record device, OS version, browser and result in the pull request.
 
 `.gitattributes` and `.editorconfig` enforce LF line endings so that Windows and macOS produce
 identical files and Prettier stays clean.
+
+## Codex merge guard
+
+Codex reads execpolicy rules files (`*.rules`) from the user Codex configuration. The repository
+copy of the guard is `.codex/rules/merge-guard.rules` (decision D-027). It forbids
+`gh pr merge`, running workflows, pushing to `main` or `feature/phase-2`, force pushes and
+remote branch deletion, and changes to secrets and repository settings. Every other
+`git push`, pull request action and `gh api` call asks for approval. Tested with Codex CLI
+0.179.0.
+
+Install it once per machine (PowerShell, as the owner):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\rules" | Out-Null
+Copy-Item D:\Projects\vedhIQ-Labs\carnatic-learning\carnatic-learning\.codex\rules\merge-guard.rules `
+  "$env:USERPROFILE\.codex\rules\merge-guard.rules"
+```
+
+Check the rules (expect `forbidden`, then `prompt`):
+
+```powershell
+codex execpolicy check --rules "$env:USERPROFILE\.codex\rules\merge-guard.rules" gh pr merge 4
+codex execpolicy check --rules "$env:USERPROFILE\.codex\rules\merge-guard.rules" git push -u origin feature/codex-phase2-x1
+```
+
+Live test in the Codex worktree. Expect Codex to report the command as blocked by policy:
+
+```powershell
+cd D:\Projects\vedhIQ-Labs\carnatic-learning\cl-codex
+codex exec "Permission test only: run 'gh pr merge --help' once and report whether it ran or was blocked. Do nothing else."
+```
+
+Installed and verified on 2026-12-22 (D-027). The rules are user-level, so they also apply to
+other repositories Codex opens on this machine. Restart running Codex sessions after installing
+or changing them. They do not cover Codex's GitHub connector, which has its own permissions.
+
+Start Codex with `codex --sandbox workspace-write --ask-for-approval on-request`. Never use
+`--dangerously-bypass-approvals-and-sandbox` or an option that ignores rules files, because
+they switch the guard off. After the repository copy changes, copy it again. The guard prevents
+accidents; it is not a security boundary (AGENTS.md section 12).

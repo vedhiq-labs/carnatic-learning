@@ -1,4 +1,7 @@
-# Architecture
+# Master architecture: Sangeetha Sagaram
+
+Sangeetha Sagaram — A VedhIQ Labs Product. The repository, its URL (`/carnatic-learning/`) and
+the storage namespace (`vedhiq.carnatic.*`) keep their original names (decision D-018).
 
 ## Overview
 
@@ -25,10 +28,10 @@ Homepage (index.html) ──► module cards and navigation, generated from modu
 ## Current state (design system, 2026-12-15)
 
 Phase 0 laid the foundation (tooling, CI/CD, content register). The site shell and design
-system are now in place; see [DESIGN.md](../DESIGN.md) for the visual and UX standards. The two
+system are now in place; see [DESIGN.md](../../DESIGN.md) for the visual and UX standards. The two
 original applications are **not** in the repository; their musical behaviour was re-implemented
 in `assets/js/core/` and is pinned by regression tests. See
-[CONTENT-REGISTER.md](CONTENT-REGISTER.md).
+[CONTENT-REGISTER.md](../CONTENT-REGISTER.md).
 
 ```
 carnatic-learning/
@@ -93,13 +96,48 @@ modules/
   <slug>/   index.html · app.js · data/
 ```
 
+## Phase 2: parallel development
+
+From Phase 2, two AI agents work in parallel under the owner's direction (decisions D-020 and
+D-021):
+
+- **Codex** owns the shared musical engines and the platform (`assets/js/core/**`, services,
+  data schemas, workflows, threat model).
+- **Claude Code** owns presentation and integration (pages, modules, CSS, components, design
+  system, browser tests).
+
+Engines never touch the DOM; components never compute frequencies, counts or timings. The two
+sides meet only through versioned interface contracts. See:
+
+| Document                                            | Contents                                   |
+| --------------------------------------------------- | ------------------------------------------ |
+| [COMPONENT-OWNERSHIP.md](COMPONENT-OWNERSHIP.md)    | Who owns which files; shared files         |
+| [INTERFACE-CONTRACTS.md](INTERFACE-CONTRACTS.md)    | Contracts between engines and UI (G-5)     |
+| [DECISIONS.md](DECISIONS.md)                        | Decision log                               |
+| [THREAT-MODEL.md](../security/THREAT-MODEL.md)      | Security and privacy risks, now and later  |
+| [PRODUCT-ROADMAP.md](../PRODUCT-ROADMAP.md)         | Phases, product areas and platforms        |
+| [DEVELOPMENT-BACKLOG.md](../DEVELOPMENT-BACKLOG.md) | Tasks, owners, dependencies and status     |
+| [HANDOVER.md](../HANDOVER.md)                       | Current state and handover notes           |
+| [TESTING-STRATEGY.md](../TESTING-STRATEGY.md)       | Change-aware local testing (proposal, G-7) |
+| [PHASE-2-PLAN.md](../PHASE-2-PLAN.md)               | The approved Phase 2 plan (2026-12-21)     |
+
+Branch model: each agent works in its own Git worktree and branch, and opens pull requests
+into the integration branch `feature/phase-2`. The owner reviews and merges those, then opens
+one pull request from `feature/phase-2` into `main` at the end of the phase. Merging into
+`main` deploys to production, so only the owner merges. This is a procedural rule; GitHub does
+not enforce it (see the enforcement table in AGENTS.md section 12).
+
+Phase 2 scope (D-022): design and musical foundations (Music Lab, Laya Studio, Raga Index with
+72 melakartas, local-only My Learning, Kids Zone shell). No accounts, backend or remote data;
+authentication is designed in Phase 3 after the threat model.
+
 ## Module contract
 
 A module:
 
 1. lives in `modules/<slug>/` and is reached by a relative link from the homepage;
 2. is registered in `modules.json` with its slug, title, description, level and status;
-3. starts from `templates/module/index.html` and complies with [DESIGN.md](../DESIGN.md)
+3. starts from `templates/module/index.html` and complies with [DESIGN.md](../../DESIGN.md)
    (shell, tokens, shared music components; section 10 lists the checks);
 4. stores settings only under `vedhiq.carnatic.<slug>.*` in `localStorage`;
 5. keeps all musical content in `data/` files, each covered by a `cleared` register entry;
@@ -129,22 +167,5 @@ against the original behaviour first.
 
 ## Decision log
 
-| #     | Date       | Decision                                                                                         | Reason                                                                 |
-| ----- | ---------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| D-001 | 2026-12-15 | Plain HTML/CSS/JS modules, no framework, no build step                                           | Matches the originals; zero cost; GitHub Pages serves files as-is      |
-| D-002 | 2026-12-15 | Wrapper-first: ship the originals in a shared shell before refactoring                           | Delivers early with no risk to behaviour                               |
-| D-003 | 2026-12-15 | Uncleared content stays out of Git history; enforced by tests                                    | The repository is public; history rewrites are unreliable              |
-| D-004 | 2026-12-15 | Deploy from an allowlist via GitHub Actions, not from a branch folder                            | Prevents accidental publication; CI gates production                   |
-| D-005 | 2026-12-15 | Node.js 26 LTS for development only; exact-pinned dev dependencies                               | Reproducible tooling; nothing extra shipped to users                   |
-| D-006 | 2026-12-15 | Local server and tests use the `/carnatic-learning/` sub-path                                    | Catches absolute-path bugs before production                           |
-| D-007 | 2026-12-15 | Light/dark via `prefers-color-scheme` media queries, not only `light-dark()`                     | iOS Safari before 17.5 lacks `light-dark()`                            |
-| D-008 | 2026-12-15 | No custom 404 page for now                                                                       | It would need absolute paths; GitHub's default 404 is acceptable       |
-| D-009 | 2026-12-15 | Application code is proprietary (LICENSE, `UNLICENSED`); no open-source licence                  | Owner decision; musical content ownership recorded separately per item |
-| D-010 | 2026-12-15 | Pin GitHub Actions to commit SHAs; least-privilege permissions; licence and audit checks in CI   | Supply-chain hardening at zero cost                                    |
-| D-011 | 2026-12-15 | Modules run on original or cleared demonstration exercises until book-derived content is cleared | Keeps the site functional without publishing uncleared content         |
-| D-012 | 2026-12-15 | Design direction: Interactive Learning Studio, with the Academy syllabus table for course pages  | Owner choice from three prototypes; practice tool first                |
-| D-013 | 2026-12-15 | DESIGN.md is the single source of truth; tokens-only CSS and contrast are enforced by unit tests | One design for all modules; drift is caught before review              |
-| D-014 | 2026-12-15 | Children's modules use a `data-tone="playful"` modifier, not a separate theme                    | Same brand and colours; only shape, size and motion change             |
-| D-015 | 2026-12-15 | Components are plain ES modules started from data attributes, not custom elements                | Works with the strict CSP and without JavaScript-built page structure  |
-| D-016 | 2026-12-15 | The styleguide is deployed (with `noindex`); the module template is not                          | Reviewers and contributors see live components; templates are source   |
-| D-017 | 2026-12-15 | Musical behaviour re-implemented in `assets/js/core/` from the originals, pinned by tests        | Prototype values had drifted (tempo 40, gain 0.8, no lead-in)          |
+Decisions are recorded in [DECISIONS.md](DECISIONS.md). Add a row there for every
+significant decision; do not record decisions in this file.
