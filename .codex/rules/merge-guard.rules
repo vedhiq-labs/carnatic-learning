@@ -1,0 +1,79 @@
+# Codex merge guard for Sangeetha Sagaram (decision D-027, G-6b).
+#
+# Install a copy at %USERPROFILE%\.codex\rules\merge-guard.rules so that it applies in every
+# worktree (see docs/SETUP.md, "Codex merge guard"). Codex evaluates every shell command
+# against these prefix rules; when several rules match, the most restrictive decision wins.
+#
+# This is an accident guard, not a security boundary: prefix rules see only the command
+# tokens, so another command form or a script can bypass them. Owner approval of every merge
+# is the real control (AGENTS.md section 12).
+
+# Never merge, and never run workflows (production deploys from main).
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "forbidden",
+    justification = "Only the owner merges pull requests (AGENTS.md section 12, rule 8).",
+    match = [["gh", "pr", "merge", "4"], ["gh", "pr", "merge", "--squash"]],
+)
+prefix_rule(
+    pattern = ["gh", "workflow", ["run", "enable", "disable"]],
+    decision = "forbidden",
+    justification = "Agents do not run or change workflows; deploys are the owner's.",
+    match = [["gh", "workflow", "run", "deploy-pages.yml"]],
+    not_match = [["gh", "workflow", "list"]],
+)
+
+# Never change repository settings, rulesets or secrets.
+prefix_rule(
+    pattern = ["gh", ["secret", "variable"]],
+    decision = "forbidden",
+    justification = "Secrets and variables are owner-only.",
+)
+prefix_rule(
+    pattern = ["gh", "repo", ["edit", "delete", "rename", "archive", "deploy-key"]],
+    decision = "forbidden",
+    justification = "Repository settings are owner-only.",
+    not_match = [["gh", "repo", "view"]],
+)
+
+# Never push to protected branches, force-push or delete remote branches.
+prefix_rule(
+    pattern = ["git", "push", "origin", ["main", "HEAD:main", "feature/phase-2", "HEAD:feature/phase-2"]],
+    decision = "forbidden",
+    justification = "Push only your own feature branch; main and feature/phase-2 change through pull requests.",
+    match = [["git", "push", "origin", "main"]],
+    not_match = [["git", "push", "origin", "feature/codex-phase2-x1"]],
+)
+prefix_rule(
+    pattern = ["git", "push", ["-u", "--set-upstream"], "origin", ["main", "feature/phase-2"]],
+    decision = "forbidden",
+    justification = "Push only your own feature branch.",
+)
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--delete", "-d", "--mirror", "--all"]],
+    decision = "forbidden",
+    justification = "No force pushes, mirror pushes or remote branch deletion.",
+)
+prefix_rule(
+    pattern = ["git", "push", "origin", ["--delete", "-d"]],
+    decision = "forbidden",
+    justification = "Do not delete remote branches.",
+)
+
+# Everything else that writes to GitHub needs the owner's approval each time.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing needs the owner's go-ahead for the task.",
+    match = [["git", "push", "-u", "origin", "feature/codex-phase2-x1"]],
+)
+prefix_rule(
+    pattern = ["gh", "pr", ["create", "edit", "review", "comment", "close", "reopen", "ready"]],
+    decision = "prompt",
+    justification = "Pull request actions need the owner's go-ahead.",
+)
+prefix_rule(
+    pattern = ["gh", "api"],
+    decision = "prompt",
+    justification = "gh api can merge, delete or change settings; the owner approves each call.",
+)

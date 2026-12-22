@@ -58,19 +58,19 @@ and the plan proposes moving it to Claude Code. Until the owner approves that, C
 
 Change only in a dedicated pull request, reviewed by the other agent and approved by the owner.
 
-| File(s)                                                                                                   | Why shared                                            |
-| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `assets/js/contracts/**`                                                                                  | The interface contracts (see "Schemas and contracts") |
-| `AGENTS.md`, `CLAUDE.md`, any Codex-specific notes                                                        | Rules for both agents                                 |
-| `docs/architecture/**`, `docs/PRODUCT-ROADMAP.md`, `docs/PHASE-2-PLAN.md`                                 | Plans and decisions                                   |
-| `docs/DEVELOPMENT-BACKLOG.md`, `docs/HANDOVER.md`, `docs/handovers/**`                                    | Status; each agent updates its own rows               |
-| `content-register.json`, `docs/CONTENT-REGISTER.md`                                                       | Rights; only the owner marks content `cleared`        |
-| `modules.json`                                                                                            | Navigation and the homepage are generated from it     |
-| `package.json`, `package-lock.json`                                                                       | Dependencies and scripts                              |
-| `eslint.config.js`, `.prettierrc.json`, `vitest.config.js`, `playwright.config.js`                        | Shared tooling                                        |
-| `.gitignore`, `.prettierignore`, `README.md`, `.claude/settings.json`, `.github/pull_request_template.md` | Repository-wide                                       |
-| `tests/unit/helpers.js` and the content-policy, licensing, repo-hygiene, build-site and serve tests       | Policy tests                                          |
-| `scripts/serve.mjs`, `docs/SETUP.md`                                                                      | Dev server and setup used by both                     |
+| File(s)                                                                                                                      | Why shared                                            |
+| ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `assets/js/contracts/**`                                                                                                     | The interface contracts (see "Schemas and contracts") |
+| `AGENTS.md`, `CLAUDE.md`, any Codex-specific notes                                                                           | Rules for both agents                                 |
+| `docs/architecture/**`, `docs/PRODUCT-ROADMAP.md`, `docs/PHASE-2-PLAN.md`                                                    | Plans and decisions                                   |
+| `docs/DEVELOPMENT-BACKLOG.md`, `docs/HANDOVER.md`, `docs/handovers/**`                                                       | Status; each agent updates its own rows               |
+| `content-register.json`, `docs/CONTENT-REGISTER.md`                                                                          | Rights; only the owner marks content `cleared`        |
+| `modules.json`                                                                                                               | Navigation and the homepage are generated from it     |
+| `package.json`, `package-lock.json`                                                                                          | Dependencies and scripts                              |
+| `eslint.config.js`, `.prettierrc.json`, `vitest.config.js`, `playwright.config.js`                                           | Shared tooling                                        |
+| `.gitignore`, `.prettierignore`, `README.md`, `.claude/settings.json`, `.github/pull_request_template.md`, `.codex/rules/**` | Repository-wide                                       |
+| `tests/unit/helpers.js` and the content-policy, licensing, repo-hygiene, build-site and serve tests                          | Policy tests                                          |
+| `scripts/serve.mjs`, `docs/SETUP.md`                                                                                         | Dev server and setup used by both                     |
 
 Exceptions (AGENTS.md section 12, rule 3): an implementation pull request may update its own
 backlog rows, its own handover notes and their `HANDOVER.md` index rows; add or update register
@@ -88,9 +88,9 @@ entries for content it adds (only the owner sets `cleared`); and register its ow
 
 ## Coordinated changes
 
-| Task | Change                                                                                      | Authorised                                                                                                                                                                       |
-| ---- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| X-4  | Codex moves the playback loop out of `assets/js/components/player.js` into `core/playback/` | Codex may make the minimum changes to `player.js` needed for the extraction, keeping its UI and behaviour identical (X-3 tests). Claude Code reviews. C-6 then rebuilds the view |
+| Task | Change                                                                                      | Authorised                                                                                                                                                                                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| X-4  | Codex moves the playback loop out of `assets/js/components/player.js` into `core/playback/` | **Approved by the owner, 2026-12-22 (D-025).** Codex may make the minimum changes to `player.js` needed to extract the playback engine. UI, musical behaviour and the X-3 regression tests are preserved. Claude Code reviews the changes before owner approval. C-6 then rebuilds the view |
 
 Add a row here, approved by the owner, for any other task that needs to edit the other
 agent's files.

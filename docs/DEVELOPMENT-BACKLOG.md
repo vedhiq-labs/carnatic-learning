@@ -9,14 +9,16 @@ Status values: **Not started**, **In progress**, **In review** (pull request ope
 
 ## Phase 2.0: governance and contracts
 
-| ID  | Owner  | Task                                                                                                         | Depends on | Status                                                                                                 |
-| --- | ------ | ------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
-| G-1 | Owner  | Decide D1, D2, D11, D12, D13                                                                                 | —          | Done 2026-12-21 (D-018 to D-022)                                                                       |
-| G-2 | Claude | Restructure docs; ownership, contracts skeleton, roadmap, backlog, handover; agent rules; Claude merge guard | G-1        | In review                                                                                              |
-| G-3 | Codex  | Threat model (`docs/security/THREAT-MODEL.md`)                                                               | G-1        | Done (PR #3)                                                                                           |
-| G-4 | Codex  | Test isolation per worktree: `PORT` from the environment, no server reuse                                    | —          | Done (PR #3)                                                                                           |
-| G-5 | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                        | G-2        | Not started                                                                                            |
-| G-6 | Owner  | Worktrees, merge guards, `feature/phase-2` ruleset                                                           | —          | In progress: worktrees and ruleset done; Claude guard in G-2; Codex guard in Codex's own configuration |
+| ID   | Owner  | Task                                                                                                         | Depends on | Status                                                                          |
+| ---- | ------ | ------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------- |
+| G-1  | Owner  | Decide D1, D2, D11, D12, D13                                                                                 | —          | Done 2026-12-21 (D-018 to D-022)                                                |
+| G-2  | Claude | Restructure docs; ownership, contracts skeleton, roadmap, backlog, handover; agent rules; Claude merge guard | G-1        | In review                                                                       |
+| G-3  | Codex  | Threat model (`docs/security/THREAT-MODEL.md`)                                                               | G-1        | Done (PR #3)                                                                    |
+| G-4  | Codex  | Test isolation per worktree: `PORT` from the environment, no server reuse                                    | —          | Done (PR #3)                                                                    |
+| G-5  | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                        | G-2        | Not started                                                                     |
+| G-6  | Owner  | Worktrees and `feature/phase-2` ruleset (CI required, no force pushes)                                       | —          | Done (D-023)                                                                    |
+| G-6a | Owner  | Ruleset on `feature/phase-2`: also require a pull request and block deletion                                 | —          | Approved 2026-12-22 (D-026); the owner applies it manually                      |
+| G-6b | Owner  | Codex merge guard: install `.codex/rules/merge-guard.rules` in the user Codex configuration and live-test it | G-2        | Approved 2026-12-22 (D-027); rules file and instructions in G-2; owner installs |
 
 ### Review findings carried forward
 
@@ -30,6 +32,10 @@ request.
 | F-07 | Medium   | Define playback state transitions and timing for pause, resume and tempo changes; keep X-3 expectations                                      | G-5, X-4             |
 | F-10 | Low      | Make clear which tasks can proceed before contracts (Phase 2A) in the handover text                                                          | Next handover update |
 | F-11 | Low      | The original-artifact comparison skips without `original-artifacts/`; run it in the Codex worktree before behaviour-sensitive engine changes | X-1, X-2, X-4        |
+
+Known issue (Claude, `tests/e2e`): on the Windows development PC under load, "practice
+player › starts from a user gesture…" sometimes fails on Chromium projects (no highlighted count
+within 5 s). CI passes. Investigate the test's wait before C-6 changes the player.
 
 G-5 v0.1 acceptance (from the same review): explicit field types, units and ranges; required
 and optional fields; playback state transitions and event ordering; error and cancellation
@@ -50,16 +56,16 @@ unknown-field and unknown-event handling; storage failure and migration behaviou
 
 ## Phase 2B: needs contracts v0.1 (G-5)
 
-| ID  | Owner  | Task                                                                       | Depends on    | Status      |
-| --- | ------ | -------------------------------------------------------------------------- | ------------- | ----------- |
-| X-4 | Codex  | Extract `core/playback/` from `player.js`; behaviour identical             | G-5, X-3      | Not started |
-| X-5 | Codex  | Exercise generator: sarali, janta, datu, sthayi varisai, alankarams        | G-5, X-1, X-2 | Not started |
-| X-6 | Codex  | Konnakol engine on the shared clock                                        | G-5, X-2      | Not started |
-| X-7 | Codex  | Local repositories (IndexedDB), `ProgressService`, guest `AuthProvider`    | G-5           | Not started |
-| C-6 | Claude | Rebuild `player.js` as a view over the playback session (no visual change) | X-4           | Not started |
-| C-7 | Claude | Music Lab module                                                           | X-5, C-6      | Not started |
-| C-8 | Claude | Laya Studio module                                                         | X-2, X-6, C-3 | Not started |
-| C-9 | Claude | Raga Index module                                                          | X-1, C-4      | Not started |
+| ID  | Owner  | Task                                                                                                                           | Depends on    | Status      |
+| --- | ------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------- | ----------- |
+| X-4 | Codex  | Extract `core/playback/` from `player.js`; behaviour identical (minimum `player.js` changes authorised, D-025; Claude reviews) | G-5, X-3      | Not started |
+| X-5 | Codex  | Exercise generator: sarali, janta, datu, sthayi varisai, alankarams                                                            | G-5, X-1, X-2 | Not started |
+| X-6 | Codex  | Konnakol engine on the shared clock                                                                                            | G-5, X-2      | Not started |
+| X-7 | Codex  | Local repositories (IndexedDB), `ProgressService`, guest `AuthProvider`                                                        | G-5           | Not started |
+| C-6 | Claude | Rebuild `player.js` as a view over the playback session (no visual change)                                                     | X-4           | Not started |
+| C-7 | Claude | Music Lab module                                                                                                               | X-5, C-6      | Not started |
+| C-8 | Claude | Laya Studio module                                                                                                             | X-2, X-6, C-3 | Not started |
+| C-9 | Claude | Raga Index module                                                                                                              | X-1, C-4      | Not started |
 
 ## Phase 2C: integration
 

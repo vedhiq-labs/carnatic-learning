@@ -208,22 +208,24 @@ so. Do not describe a rule as enforced unless it appears in the second or third 
 and was verified. Both agents act through the owner's GitHub identity, so GitHub cannot tell
 an agent's action from the owner's.
 
-| Restriction                               | Procedural (this file) | Local guard (verified 2026-12-22)                                                              | GitHub-enforced (verified 2026-12-22)                                                                                                  |
-| ----------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| No merging pull requests                  | Both agents            | Claude Code only: `gh pr merge` denied in its Bash and PowerShell tools (tested)               | **No.** Anyone with the owner's token can merge once CI passes                                                                         |
-| No running the deploy workflow            | Both agents            | Claude Code only: `gh workflow run` denied in both tools (tested)                              | Partly: deploy jobs and the `github-pages` environment accept only `main`, so a manual run can only redeploy what is already on `main` |
-| No direct pushes to `main`                | Both agents            | Claude Code only: prefix rules for common forms (configured, not tested)                       | **Yes:** pull request and passing CI required                                                                                          |
-| No direct pushes to `feature/phase-2`     | Both agents            | Claude Code only: prefix rules for common forms (configured, not tested)                       | **Partly:** passing CI required; a pull request is **not** required                                                                    |
-| No force pushes                           | Both agents            | Claude Code only: prefix rules (configured, not tested)                                        | **Yes** on `main` and `feature/phase-2`                                                                                                |
-| No deleting shared branches               | Both agents            | Claude Code only: `git push origin --delete` denied (configured, not tested)                   | `main`: **yes**. `feature/phase-2`: **no**                                                                                             |
-| No changes to settings, rulesets, secrets | Both agents            | Claude Code only: `gh repo edit`, `gh secret`, `gh api` DELETE denied (configured, not tested) | **No** (the owner's token has admin rights)                                                                                            |
-| Ownership, contracts, scope, budget       | Both agents            | None                                                                                           | None; review by the other agent and the owner                                                                                          |
+| Restriction                               | Procedural (this file) | Local guard: Claude Code (`.claude/settings.json`)                           | Local guard: Codex (`merge-guard.rules`, D-027)                                      | GitHub-enforced (verified 2026-12-22)                                                                         |
+| ----------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| No merging pull requests                  | Both agents            | `gh pr merge` denied in Bash and PowerShell (live-tested)                    | `gh pr merge` forbidden (rule-tested)                                                | **No.** Anyone with the owner's token can merge once CI passes                                                |
+| No running the deploy workflow            | Both agents            | `gh workflow run` denied in both tools (live-tested)                         | `gh workflow run/enable/disable` forbidden (rule-tested)                             | Partly: deploy jobs and the `github-pages` environment accept only `main`; a manual run only redeploys `main` |
+| No direct pushes to `main`                | Both agents            | Prefix rules for common forms (configured, not tested)                       | Common forms forbidden, other pushes prompt (rule-tested)                            | **Yes:** pull request and passing CI required                                                                 |
+| No direct pushes to `feature/phase-2`     | Both agents            | Prefix rules for common forms (configured, not tested)                       | Common forms forbidden, other pushes prompt (rule-tested)                            | Passing CI required. Pull request: approved (D-026), **not yet applied**                                      |
+| No force pushes                           | Both agents            | Prefix rules (configured, not tested)                                        | Flag-first forms forbidden, others prompt (rule-tested)                              | **Yes** on `main` and `feature/phase-2`                                                                       |
+| No deleting shared branches               | Both agents            | `git push origin --delete` denied (configured, not tested)                   | Forbidden (rule-tested)                                                              | `main`: **yes**. `feature/phase-2`: approved (D-026), **not yet applied**                                     |
+| No changes to settings, rulesets, secrets | Both agents            | `gh repo edit`, `gh secret`, `gh api` DELETE denied (configured, not tested) | `gh repo edit`, `gh secret`, `gh variable` forbidden; `gh api` prompts (rule-tested) | **No** (the owner's token has admin rights)                                                                   |
+| Ownership, contracts, scope, budget       | Both agents            | None                                                                         | None                                                                                 | None; review by the other agent and the owner                                                                 |
 
-- The Claude Code guard (`.claude/settings.json`) matches command prefixes. It prevents
-  accidents. It is **not** a security boundary: another command form, a script or a
-  different permission mode can bypass it.
-- Codex has no guard in this repository. Its restrictions depend on the owner's Codex
-  configuration (sandbox and approval settings) and on this file.
-- Owner approval of every merge is the control that matters, and it is procedural.
-  Requiring pull requests and blocking deletion on `feature/phase-2` would close two gaps at
-  no cost. The owner decides that (open decision G-6a).
+"Live-tested" means a headless agent run tried the command (harmless `--help` forms) and was
+blocked. "Rule-tested" means `codex execpolicy check` returned the decision for sample
+commands; the Codex guard is active only after the owner installs it (`docs/SETUP.md`, "Codex
+merge guard") and runs the live test there.
+
+- Both local guards match command prefixes. They prevent accidents. They are **not** a
+  security boundary: another command form, a script, a different permission mode or a bypass
+  flag (`--dangerously-bypass-approvals-and-sandbox`, ignoring rules) gets around them.
+- Owner approval of every merge is the control that matters, and it is procedural. When the
+  owner applies D-026, update the GitHub column after checking the effective rules.
