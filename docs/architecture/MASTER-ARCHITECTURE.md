@@ -109,16 +109,17 @@ D-021):
 Engines never touch the DOM; components never compute frequencies, counts or timings. The two
 sides meet only through versioned interface contracts. See:
 
-| Document                                            | Contents                                  |
-| --------------------------------------------------- | ----------------------------------------- |
-| [COMPONENT-OWNERSHIP.md](COMPONENT-OWNERSHIP.md)    | Who owns which files; shared files        |
-| [INTERFACE-CONTRACTS.md](INTERFACE-CONTRACTS.md)    | Contracts between engines and UI (G-5)    |
-| [DECISIONS.md](DECISIONS.md)                        | Decision log                              |
-| [THREAT-MODEL.md](../security/THREAT-MODEL.md)      | Security and privacy risks, now and later |
-| [PRODUCT-ROADMAP.md](../PRODUCT-ROADMAP.md)         | Phases, product areas and platforms       |
-| [DEVELOPMENT-BACKLOG.md](../DEVELOPMENT-BACKLOG.md) | Tasks, owners, dependencies and status    |
-| [HANDOVER.md](../HANDOVER.md)                       | Current state and handover notes          |
-| [PHASE-2-PLAN.md](../PHASE-2-PLAN.md)               | The approved Phase 2 plan (2026-12-21)    |
+| Document                                            | Contents                                   |
+| --------------------------------------------------- | ------------------------------------------ |
+| [COMPONENT-OWNERSHIP.md](COMPONENT-OWNERSHIP.md)    | Who owns which files; shared files         |
+| [INTERFACE-CONTRACTS.md](INTERFACE-CONTRACTS.md)    | Contracts between engines and UI (G-5)     |
+| [DECISIONS.md](DECISIONS.md)                        | Decision log                               |
+| [THREAT-MODEL.md](../security/THREAT-MODEL.md)      | Security and privacy risks, now and later  |
+| [PRODUCT-ROADMAP.md](../PRODUCT-ROADMAP.md)         | Phases, product areas and platforms        |
+| [DEVELOPMENT-BACKLOG.md](../DEVELOPMENT-BACKLOG.md) | Tasks, owners, dependencies and status     |
+| [HANDOVER.md](../HANDOVER.md)                       | Current state and handover notes           |
+| [TESTING-STRATEGY.md](../TESTING-STRATEGY.md)       | Change-aware local testing (proposal, G-7) |
+| [PHASE-2-PLAN.md](../PHASE-2-PLAN.md)               | The approved Phase 2 plan (2026-12-21)     |
 
 Branch model: each agent works in its own Git worktree and branch, and opens pull requests
 into the integration branch `feature/phase-2`. The owner reviews and merges those, then opens

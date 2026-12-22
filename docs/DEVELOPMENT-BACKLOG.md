@@ -9,16 +9,18 @@ Status values: **Not started**, **In progress**, **In review** (pull request ope
 
 ## Phase 2.0: governance and contracts
 
-| ID   | Owner  | Task                                                                                                         | Depends on | Status                                                                          |
-| ---- | ------ | ------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------- |
-| G-1  | Owner  | Decide D1, D2, D11, D12, D13                                                                                 | —          | Done 2026-12-21 (D-018 to D-022)                                                |
-| G-2  | Claude | Restructure docs; ownership, contracts skeleton, roadmap, backlog, handover; agent rules; Claude merge guard | G-1        | In review                                                                       |
-| G-3  | Codex  | Threat model (`docs/security/THREAT-MODEL.md`)                                                               | G-1        | Done (PR #3)                                                                    |
-| G-4  | Codex  | Test isolation per worktree: `PORT` from the environment, no server reuse                                    | —          | Done (PR #3)                                                                    |
-| G-5  | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                        | G-2        | Not started                                                                     |
-| G-6  | Owner  | Worktrees and `feature/phase-2` ruleset (CI required, no force pushes)                                       | —          | Done (D-023)                                                                    |
-| G-6a | Owner  | Ruleset on `feature/phase-2`: also require a pull request and block deletion                                 | —          | Done 2026-12-22 (D-026), applied by the owner, verified                         |
-| G-6b | Owner  | Codex merge guard: install `.codex/rules/merge-guard.rules` in the user Codex configuration and live-test it | G-2        | Approved 2026-12-22 (D-027); rules file and instructions in G-2; owner installs |
+| ID   | Owner  | Task                                                                                                                                         | Depends on | Status                                                                                        |
+| ---- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------- |
+| G-1  | Owner  | Decide D1, D2, D11, D12, D13                                                                                                                 | —          | Done 2026-12-21 (D-018 to D-022)                                                              |
+| G-2  | Claude | Restructure docs; ownership, contracts skeleton, roadmap, backlog, handover; agent rules; Claude merge guard                                 | G-1        | In review                                                                                     |
+| G-3  | Codex  | Threat model (`docs/security/THREAT-MODEL.md`)                                                                                               | G-1        | Done (PR #3)                                                                                  |
+| G-4  | Codex  | Test isolation per worktree: `PORT` from the environment, no server reuse                                                                    | —          | Done (PR #3)                                                                                  |
+| G-5  | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                                                        | G-2        | Not started                                                                                   |
+| G-6  | Owner  | Worktrees and `feature/phase-2` ruleset (CI required, no force pushes)                                                                       | —          | Done (D-023)                                                                                  |
+| G-6a | Owner  | Ruleset on `feature/phase-2`: also require a pull request and block deletion                                                                 | —          | Done 2026-12-22 (D-026), applied by the owner, verified                                       |
+| G-6b | Owner  | Codex merge guard: install `.codex/rules/merge-guard.rules` in the user Codex configuration and live-test it                                 | G-2        | Done 2026-12-22 (D-027): installed user-wide by Codex; 39/39 rule checks and a live rejection |
+| G-6c | Codex  | Harden `merge-guard.rules`: force flag after the remote, `refs/heads/` refspecs, `origin :branch` deletion, `gh run rerun`; owner reinstalls | G-6b       | Proposed                                                                                      |
+| G-7  | Both   | Change-aware local testing (`docs/TESTING-STRATEGY.md`): tiers by changed path, `npm run check:changed`; full CI unchanged                   | G-2        | Proposed                                                                                      |
 
 ### Review findings carried forward
 

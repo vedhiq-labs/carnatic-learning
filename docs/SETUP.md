@@ -138,6 +138,10 @@ cd D:\Projects\vedhIQ-Labs\carnatic-learning\cl-codex
 codex exec "Permission test only: run 'gh pr merge --help' once and report whether it ran or was blocked. Do nothing else."
 ```
 
+Installed and verified on 2026-12-22 (D-027). The rules are user-level, so they also apply to
+other repositories Codex opens on this machine. Restart running Codex sessions after installing
+or changing them. They do not cover Codex's GitHub connector, which has its own permissions.
+
 Start Codex with `codex --sandbox workspace-write --ask-for-approval on-request`. Never use
 `--dangerously-bypass-approvals-and-sandbox` or an option that ignores rules files, because
 they switch the guard off. After the repository copy changes, copy it again. The guard prevents

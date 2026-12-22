@@ -9,8 +9,12 @@ this, then [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md), before starting wor
   `079a1bd` (Phase 1). Nothing from Phase 2 is in production.
 - **Integration branch:** `feature/phase-2`, protected by a ruleset (CI required, no force
   pushes). PR #3 from Codex (G-3, G-4, X-3) is merged into it.
-- **Open work:** G-2 (this governance change, Claude). Next: G-5 contracts v0.1, then Phase 2A
-  tasks in parallel.
+- **Merge guards:** Claude Code (`.claude/settings.json`, project-level) and Codex
+  (`merge-guard.rules`, user-level, installed 2026-12-22) are both active. They prevent
+  accidents but are not a security boundary; see the enforcement table in AGENTS.md section 12.
+- **Open work:** G-2 (this governance change, Claude). Next: G-5 contracts v0.1. Phase 2A tasks
+  that need no contract (C-1 to C-4, X-1, X-2) can run alongside it. Proposed: G-6c (guard
+  hardening) and G-7 (change-aware local testing).
 
 ## Worktrees
 

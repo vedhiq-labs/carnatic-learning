@@ -37,7 +37,11 @@ here under permanent numbers (the "Plan ref." column); open ones are listed at t
 | D-024 | 2026-12-22 | Playwright reads `PORT` from the environment and never reuses an existing server (G-4)                                                                                                                                                                                  | Each worktree tests its own code                                                                     |
 | D-025 | 2026-12-22 | X-4: Codex may make the minimum changes to `assets/js/components/player.js` needed to extract the playback engine into `core/playback/`; UI, musical behaviour and regression tests (X-3) are preserved; Claude Code reviews before owner approval                      | The playback loop must leave `player.js` before C-6 rebuilds the view                                |
 | D-026 | 2026-12-22 | G-6a: the `feature/phase-2` ruleset also requires a pull request and blocks deletion, keeping the required CI check and the force-push block. Applied by the owner on 2026-12-22 and verified from the effective branch rules; agents do not change repository settings | Closes two gaps found in the PR #4 review (F-04) at no cost                                          |
-| D-027 | 2026-12-22 | G-6b: Codex gets a permanent local merge guard, an execpolicy rules file (`.codex/rules/merge-guard.rules`) installed by the owner in the user Codex configuration                                                                                                      | Equivalent to the Claude Code guard; prevents accidental merges, deploys and protected-branch pushes |
+| D-027 | 2026-12-22 | G-6b: Codex gets a permanent local merge guard, an execpolicy rules file (`.codex/rules/merge-guard.rules`) installed by the owner in the user Codex configuration; installed and verified on 2026-12-22 (39/39 rule checks, live rejection in a fresh session)         | Equivalent to the Claude Code guard; prevents accidental merges, deploys and protected-branch pushes |
+
+Proposed, awaiting owner decision: G-6c (harden the Codex rules for the gaps listed in
+AGENTS.md section 12) and G-7 (change-aware local testing,
+[TESTING-STRATEGY.md](../TESTING-STRATEGY.md)).
 
 ## Open decisions
 
