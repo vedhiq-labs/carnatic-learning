@@ -340,4 +340,4 @@ musical timing after any design change.
 3. Update the styleguide so the change is visible.
 4. Run `npm run check` and `npm run qa:visual`; review the screenshots in both themes and
    tones.
-5. Record significant decisions in `docs/ARCHITECTURE.md` (decision log).
+5. Record significant decisions in `docs/architecture/DECISIONS.md`.

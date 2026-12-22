@@ -1,9 +1,31 @@
-# Carnatic Learning Platform
+# Sangeetha Sagaram (Carnatic Learning Platform)
 
 The full, permanent standards are in AGENTS.md (imported below). The summaries in this file
 remain in force.
 
 @AGENTS.md
+
+## Claude Code's role (Phase 2)
+
+Claude Code is the **lead frontend and integration engineer**. Codex owns the musical engines
+and platform; see AGENTS.md section 12 and `docs/architecture/COMPONENT-OWNERSHIP.md`.
+
+- **Owns:** pages, modules, `DESIGN.md`, CSS, fonts, icons, `assets/js/app.js`,
+  `assets/js/components/**`, browser tests, design compliance tests and visual QA.
+- **Does not edit** `assets/js/core/**`, services, schemas, workflows or the deploy and
+  licence scripts. Request changes from Codex through an issue or a contract pull request.
+- **Integrates** engine output through the interface contracts only. Components never compute
+  frequencies, counts or timings. Use synthetic fixtures (`tests/fixtures/ui/`) until the
+  engine for a feature lands.
+- **Drafts** the UI-facing contracts (playback and hand events, profile preferences) and
+  reviews Codex's engine contracts.
+- **Works** in the `cl-claude` worktree on `feature/claude-phase2-<task>` branches, with
+  `PORT=4173` for browser tests, and opens pull requests into `feature/phase-2`.
+- **Never** merges a pull request, pushes to `main` or `feature/phase-2`, runs the deploy
+  workflow or force-pushes. `.claude/settings.json` denies these commands; the rulesets on
+  `main` and `feature/phase-2` enforce the rest on GitHub.
+- At the end of a task, updates its rows in `docs/DEVELOPMENT-BACKLOG.md` and adds a note in
+  `docs/handovers/`.
 
 ## Development Standards
 

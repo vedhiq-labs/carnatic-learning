@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr review --approve:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh api -X PUT repos/vedhiq-labs/carnatic-learning/pulls/*)",
+      "Bash(gh api --method PUT repos/vedhiq-labs/carnatic-learning/pulls/*)",
+      "Bash(gh api -X DELETE:*)",
+      "Bash(gh api --method DELETE:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh secret:*)",
+      "Bash(git push origin main:*)",
+      "Bash(git push origin HEAD:main:*)",
+      "Bash(git push origin feature/phase-2:*)",
+      "Bash(git push origin HEAD:feature/phase-2:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin --delete:*)",
+      "Bash(git push -u origin main:*)",
+      "Bash(git push -u origin feature/phase-2:*)"
+    ]
+  }
+}

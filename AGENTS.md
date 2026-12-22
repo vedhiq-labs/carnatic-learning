@@ -1,7 +1,8 @@
 # AGENTS.md: permanent development standards
 
-These standards apply to every contributor, human or AI agent, working on the VedhIQ Labs
-Carnatic Learning platform. `CLAUDE.md` imports this file. When the two disagree, the stricter
+These standards apply to every contributor, human or AI agent (Claude Code and Codex), working
+on **Sangeetha Sagaram — A VedhIQ Labs Product**, the VedhIQ Labs Carnatic Learning platform.
+`CLAUDE.md` imports this file and adds Claude Code's role; Codex reads this file directly. When the two disagree, the stricter
 rule wins; raise the conflict with the project owner.
 
 ## 1. Product
@@ -40,7 +41,8 @@ rule wins; raise the conflict with the project owner.
 - No third-party network requests at runtime (fonts and libraries are self-hosted).
 - Each public page declares a Content-Security-Policy.
 - Only files in the allowlist in `scripts/build-site.mjs` are deployed.
-- Record significant decisions in `docs/ARCHITECTURE.md` (Decision log).
+- Record significant decisions in `docs/architecture/DECISIONS.md`; the architecture itself is
+  in `docs/architecture/MASTER-ARCHITECTURE.md`.
 
 ## 4. Design system
 
@@ -92,6 +94,8 @@ GitHub Actions runs the same checks on every pull request and before every produ
 - Descriptive commit messages: an imperative summary line plus a body that explains why.
 - Pull requests use `.github/pull_request_template.md`.
 - Merging to `main` (with owner approval) deploys automatically to GitHub Pages.
+- In Phase 2, agent branches target the integration branch `feature/phase-2`, never `main`
+  (section 12).
 - Rollback: revert the merge commit through a pull request.
 
 ## 8. Dependencies
@@ -121,7 +125,11 @@ GitHub Actions runs the same checks on every pull request and before every produ
 Update the matching documents with every feature:
 
 - `DESIGN.md`: visual and UX standards, tokens and components
-- `docs/ARCHITECTURE.md`: structure, module contract, decisions
+- `docs/architecture/`: master architecture, decisions, component ownership, interface
+  contracts
+- `docs/PRODUCT-ROADMAP.md`, `docs/DEVELOPMENT-BACKLOG.md`, `docs/HANDOVER.md` and
+  `docs/handovers/`: plan, task status and handover notes
+- `docs/security/THREAT-MODEL.md`: security and privacy risks
 - `docs/SETUP.md`: local development
 - `docs/DEPLOYMENT.md`: CI, Pages and release process
 - `docs/CONTENT-REGISTER.md` and `content-register.json`: content and rights
@@ -136,3 +144,39 @@ Update the matching documents with every feature:
 - Content register updated; no uncleared content in the diff.
 - Documentation updated.
 - A pull request is open and awaiting owner approval.
+
+## 12. Parallel development (Claude Code and Codex)
+
+Two AI agents work in parallel under the owner's direction (decisions D-020 and D-021 in
+`docs/architecture/DECISIONS.md`).
+
+1. **Roles.** Codex is lead core engineering and platform engineer: musical engines,
+   services, data schemas, CI/CD and security. Claude Code is lead frontend and integration
+   engineer: pages, modules, design system, components and browser tests. The owner decides,
+   reviews and merges.
+2. **Ownership.** Edit only files you own, as listed in
+   `docs/architecture/COMPONENT-OWNERSHIP.md`. For a change in the other agent's area, open an
+   issue or a small pull request against that area. Shared files change only in a dedicated
+   pull request reviewed by the other agent and approved by the owner.
+3. **Contracts.** Engines and UI meet only through the versioned contracts in
+   `assets/js/contracts/` and `docs/architecture/INTERFACE-CONTRACTS.md`. Engines never touch
+   the DOM; components never compute frequencies, counts or timings. A breaking contract
+   change needs owner approval before any dependant changes.
+4. **Worktrees and branches.** Each agent works only in its own Git worktree, on branches
+   named `feature/claude-phase2-<task>` or `feature/codex-phase2-<task>`. Do not check out,
+   commit to or delete the other agent's branches. Set your own `PORT` before browser tests
+   (see `docs/SETUP.md`).
+5. **Integration branch.** Pull requests target `feature/phase-2`. Push with an explicit
+   branch name (`git push -u origin <your-branch>`); never push to `feature/phase-2` or
+   `main` directly.
+6. **No merging or deploying.** Neither agent merges any pull request, approves its own work
+   on the owner's behalf, runs the deploy workflow, force-pushes, or changes repository
+   settings, rulesets or secrets. Pushing a branch and opening a pull request need the
+   owner's go-ahead for that task.
+7. **Status and handover.** When a task finishes, update its row in
+   `docs/DEVELOPMENT-BACKLOG.md` and add a note in `docs/handovers/` (see
+   `docs/HANDOVER.md`).
+8. **Budget.** £0. No paid services, upgrades or external providers (including Supabase,
+   Cloudflare and Azure) without the owner's explicit approval. No native mobile work yet.
+9. **Identification.** Commit messages carry a trailer naming the agent (for example
+   `Co-Authored-By:`), because both agents use the owner's GitHub account.
