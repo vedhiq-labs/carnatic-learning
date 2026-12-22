@@ -38,13 +38,14 @@ here under permanent numbers (the "Plan ref." column); open ones are listed at t
 
 ## Open decisions
 
-| Plan ref. | Question                                                                   | Recommendation                                                                                  |
-| --------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| D3        | Architecture diagram from the brief not yet supplied                       | Add it to `docs/architecture/` as a reference                                                   |
-| D4        | Public repository, proprietary code; private Pages needs a paid plan       | Decide before auth or backend code lands; Cloudflare Pages can serve a private repository at £0 |
-| D6        | Supabase client is a runtime dependency and needs `connect-src` in the CSP | Decide in Phase 3: thin `fetch` adapter or vendored client                                      |
-| D7        | Contract format and type checking                                          | JSDoc + JSON Schema; optionally `typescript` as a dev-only dependency for `tsc --checkJs`       |
-| D9        | Musical authority: melakarta naming scheme, janya validation, sign-off     | Owner validates; raga records carry `validation.status`                                         |
+| Plan ref. | Question                                                                                                                                                                            | Recommendation                                                                                                               |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| D3        | Architecture diagram from the brief not yet supplied                                                                                                                                | Add it to `docs/architecture/` as a reference                                                                                |
+| D4        | Public repository, proprietary code; private Pages needs a paid plan                                                                                                                | Decide before auth or backend code lands; Cloudflare Pages can serve a private repository at £0                              |
+| D6        | Supabase client is a runtime dependency and needs `connect-src` in the CSP                                                                                                          | Decide in Phase 3: thin `fetch` adapter or vendored client                                                                   |
+| D7        | Contract format and type checking                                                                                                                                                   | JSDoc + JSON Schema; optionally `typescript` as a dev-only dependency for `tsc --checkJs`                                    |
+| G-6a      | `feature/phase-2` ruleset does not require a pull request or block deletion; GitHub cannot restrict merging to the owner while agents use the owner's identity (PR #4 review, F-04) | Add "require a pull request" (0 approvals) and "restrict deletions" to the ruleset, free; keep owner approval of every merge |
+| D9        | Musical authority: melakarta naming scheme, janya validation, sign-off                                                                                                              | Owner validates; raga records carry `validation.status`                                                                      |
 
 Settled as consequences of the decisions above: no external services or remote data in
 Phase 2 (plan refs. D5, D8); agent merge guards (plan ref. D10, covered by D-021).

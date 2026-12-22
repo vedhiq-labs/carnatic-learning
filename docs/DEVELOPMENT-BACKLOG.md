@@ -18,6 +18,24 @@ Status values: **Not started**, **In progress**, **In review** (pull request ope
 | G-5 | Both   | Contracts v0.1 in `assets/js/contracts/` and `INTERFACE-CONTRACTS.md`; owner approves                        | G-2        | Not started                                                                                            |
 | G-6 | Owner  | Worktrees, merge guards, `feature/phase-2` ruleset                                                           | —          | In progress: worktrees and ruleset done; Claude guard in G-2; Codex guard in Codex's own configuration |
 
+### Review findings carried forward
+
+From Codex's review of PR #4 (G-2). F-01 to F-04, F-08 and F-09 were resolved in that pull
+request.
+
+| ID   | Priority | Finding                                                                                                                                      | Carried to           |
+| ---- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| F-05 | Medium   | Times are in seconds but the hand event draft uses `leadMs`; standardise units or document the boundary                                      | G-5                  |
+| F-06 | Medium   | Define how consumers handle unknown event kinds and fields, with compatibility tests                                                         | G-5                  |
+| F-07 | Medium   | Define playback state transitions and timing for pause, resume and tempo changes; keep X-3 expectations                                      | G-5, X-4             |
+| F-10 | Low      | Make clear which tasks can proceed before contracts (Phase 2A) in the handover text                                                          | Next handover update |
+| F-11 | Low      | The original-artifact comparison skips without `original-artifacts/`; run it in the Codex worktree before behaviour-sensitive engine changes | X-1, X-2, X-4        |
+
+G-5 v0.1 acceptance (from the same review): explicit field types, units and ranges; required
+and optional fields; playback state transitions and event ordering; error and cancellation
+behaviour; contract compatibility tests; synthetic fixtures validated against the contracts;
+unknown-field and unknown-event handling; storage failure and migration behaviour.
+
 ## Phase 2A: no new contract needed
 
 | ID  | Owner  | Task                                                                                                                                                                | Status       |

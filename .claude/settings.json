@@ -20,7 +20,27 @@
       "Bash(git push --force-with-lease:*)",
       "Bash(git push origin --delete:*)",
       "Bash(git push -u origin main:*)",
-      "Bash(git push -u origin feature/phase-2:*)"
+      "Bash(git push -u origin feature/phase-2:*)",
+      "PowerShell(gh pr merge:*)",
+      "PowerShell(gh pr review --approve:*)",
+      "PowerShell(gh workflow run:*)",
+      "PowerShell(gh api -X PUT repos/vedhiq-labs/carnatic-learning/pulls/*)",
+      "PowerShell(gh api --method PUT repos/vedhiq-labs/carnatic-learning/pulls/*)",
+      "PowerShell(gh api -X DELETE:*)",
+      "PowerShell(gh api --method DELETE:*)",
+      "PowerShell(gh repo edit:*)",
+      "PowerShell(gh repo delete:*)",
+      "PowerShell(gh secret:*)",
+      "PowerShell(git push origin main:*)",
+      "PowerShell(git push origin HEAD:main:*)",
+      "PowerShell(git push origin feature/phase-2:*)",
+      "PowerShell(git push origin HEAD:feature/phase-2:*)",
+      "PowerShell(git push --force:*)",
+      "PowerShell(git push -f:*)",
+      "PowerShell(git push --force-with-lease:*)",
+      "PowerShell(git push origin --delete:*)",
+      "PowerShell(git push -u origin main:*)",
+      "PowerShell(git push -u origin feature/phase-2:*)"
     ]
   }
 }

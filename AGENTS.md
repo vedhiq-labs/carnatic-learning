@@ -155,28 +155,75 @@ Two AI agents work in parallel under the owner's direction (decisions D-020 and 
    engineer: pages, modules, design system, components and browser tests. The owner decides,
    reviews and merges.
 2. **Ownership.** Edit only files you own, as listed in
-   `docs/architecture/COMPONENT-OWNERSHIP.md`. For a change in the other agent's area, open an
-   issue or a small pull request against that area. Shared files change only in a dedicated
-   pull request reviewed by the other agent and approved by the owner.
-3. **Contracts.** Engines and UI meet only through the versioned contracts in
-   `assets/js/contracts/` and `docs/architecture/INTERFACE-CONTRACTS.md`. Engines never touch
-   the DOM; components never compute frequencies, counts or timings. A breaking contract
-   change needs owner approval before any dependant changes.
-4. **Worktrees and branches.** Each agent works only in its own Git worktree, on branches
+   `docs/architecture/COMPONENT-OWNERSHIP.md`. When you need a change in the other agent's
+   area, open an issue describing it; **the owning agent implements it**. You edit the other
+   agent's files only when the owner explicitly authorises it for a named task (for example
+   the coordinated `player.js` changes in X-4).
+3. **Shared files** change in a dedicated pull request reviewed by the other agent and
+   approved by the owner, with these exceptions, allowed inside an implementation pull
+   request:
+   - your own task rows in `docs/DEVELOPMENT-BACKLOG.md`, your own notes in
+     `docs/handovers/`, and their index rows in `docs/HANDOVER.md`;
+   - a new or updated `content-register.json` and `docs/CONTENT-REGISTER.md` entry for
+     content that the pull request itself adds. Only the owner sets `cleared`, and content
+     that is not `cleared` is still never committed (section 2.2);
+   - registering the pull request's own module in `modules.json` (Claude Code).
+4. **Contracts.** New code meets the other side only through the versioned contracts in
+   `assets/js/contracts/` and `docs/architecture/INTERFACE-CONTRACTS.md`, once v0.1 is
+   approved (G-5). Engines do not touch the DOM; components do not compute frequencies,
+   counts or timings. A breaking contract change needs owner approval before any dependant
+   changes.
+5. **Transition from Phase 1.** Existing code that predates these rules keeps working
+   unchanged until its approved migration task lands. Known cases:
+   - `assets/js/core/theme-init.js` uses the DOM (stays until the owner decides on a transfer);
+   - `assets/js/components/player.js` runs the playback loop and timing (X-3 → X-4 → C-6);
+   - components import engines directly, and there are no contracts yet (G-5).
+
+   New functionality follows the rules in this section from the start. Do not extend a
+   transitional pattern to new code.
+
+6. **Worktrees and branches.** Each agent works only in its own Git worktree, on branches
    named `feature/claude-phase2-<task>` or `feature/codex-phase2-<task>`. Do not check out,
    commit to or delete the other agent's branches. Set your own `PORT` before browser tests
    (see `docs/SETUP.md`).
-5. **Integration branch.** Pull requests target `feature/phase-2`. Push with an explicit
+7. **Integration branch.** Pull requests target `feature/phase-2`. Push with an explicit
    branch name (`git push -u origin <your-branch>`); never push to `feature/phase-2` or
    `main` directly.
-6. **No merging or deploying.** Neither agent merges any pull request, approves its own work
-   on the owner's behalf, runs the deploy workflow, force-pushes, or changes repository
-   settings, rulesets or secrets. Pushing a branch and opening a pull request need the
-   owner's go-ahead for that task.
-7. **Status and handover.** When a task finishes, update its row in
+8. **No merging or deploying.** Neither agent merges any pull request, approves its own work
+   on the owner's behalf, runs the deploy workflow, force-pushes, deletes shared branches, or
+   changes repository settings, rulesets or secrets. Pushing a branch and opening a pull
+   request need the owner's go-ahead for that task.
+9. **Status and handover.** When a task finishes, update its row in
    `docs/DEVELOPMENT-BACKLOG.md` and add a note in `docs/handovers/` (see
-   `docs/HANDOVER.md`).
-8. **Budget.** £0. No paid services, upgrades or external providers (including Supabase,
-   Cloudflare and Azure) without the owner's explicit approval. No native mobile work yet.
-9. **Identification.** Commit messages carry a trailer naming the agent (for example
-   `Co-Authored-By:`), because both agents use the owner's GitHub account.
+   `docs/HANDOVER.md`), in the same pull request (exception in rule 3).
+10. **Budget.** £0. No paid services, upgrades or external providers (including Supabase,
+    Cloudflare and Azure) without the owner's explicit approval. No native mobile work yet.
+11. **Identification.** Commit messages carry a trailer naming the agent (for example
+    `Co-Authored-By:`), because both agents use the owner's GitHub account.
+
+### How these rules are enforced
+
+Most of the rules above are **procedural**: the agents follow them because this file says
+so. Do not describe a rule as enforced unless it appears in the second or third column below
+and was verified. Both agents act through the owner's GitHub identity, so GitHub cannot tell
+an agent's action from the owner's.
+
+| Restriction                               | Procedural (this file) | Local guard (verified 2026-12-22)                                                              | GitHub-enforced (verified 2026-12-22)                                                                                                  |
+| ----------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| No merging pull requests                  | Both agents            | Claude Code only: `gh pr merge` denied in its Bash and PowerShell tools (tested)               | **No.** Anyone with the owner's token can merge once CI passes                                                                         |
+| No running the deploy workflow            | Both agents            | Claude Code only: `gh workflow run` denied in both tools (tested)                              | Partly: deploy jobs and the `github-pages` environment accept only `main`, so a manual run can only redeploy what is already on `main` |
+| No direct pushes to `main`                | Both agents            | Claude Code only: prefix rules for common forms (configured, not tested)                       | **Yes:** pull request and passing CI required                                                                                          |
+| No direct pushes to `feature/phase-2`     | Both agents            | Claude Code only: prefix rules for common forms (configured, not tested)                       | **Partly:** passing CI required; a pull request is **not** required                                                                    |
+| No force pushes                           | Both agents            | Claude Code only: prefix rules (configured, not tested)                                        | **Yes** on `main` and `feature/phase-2`                                                                                                |
+| No deleting shared branches               | Both agents            | Claude Code only: `git push origin --delete` denied (configured, not tested)                   | `main`: **yes**. `feature/phase-2`: **no**                                                                                             |
+| No changes to settings, rulesets, secrets | Both agents            | Claude Code only: `gh repo edit`, `gh secret`, `gh api` DELETE denied (configured, not tested) | **No** (the owner's token has admin rights)                                                                                            |
+| Ownership, contracts, scope, budget       | Both agents            | None                                                                                           | None; review by the other agent and the owner                                                                                          |
+
+- The Claude Code guard (`.claude/settings.json`) matches command prefixes. It prevents
+  accidents. It is **not** a security boundary: another command form, a script or a
+  different permission mode can bypass it.
+- Codex has no guard in this repository. Its restrictions depend on the owner's Codex
+  configuration (sandbox and approval settings) and on this file.
+- Owner approval of every merge is the control that matters, and it is procedural.
+  Requiring pull requests and blocking deletion on `feature/phase-2` would close two gaps at
+  no cost. The owner decides that (open decision G-6a).

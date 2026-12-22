@@ -123,7 +123,8 @@ sides meet only through versioned interface contracts. See:
 Branch model: each agent works in its own Git worktree and branch, and opens pull requests
 into the integration branch `feature/phase-2`. The owner reviews and merges those, then opens
 one pull request from `feature/phase-2` into `main` at the end of the phase. Merging into
-`main` deploys to production, so only the owner does it.
+`main` deploys to production, so only the owner merges. This is a procedural rule; GitHub does
+not enforce it (see the enforcement table in AGENTS.md section 12).
 
 Phase 2 scope (D-022): design and musical foundations (Music Lab, Laya Studio, Raga Index with
 72 melakartas, local-only My Learning, Kids Zone shell). No accounts, backend or remote data;

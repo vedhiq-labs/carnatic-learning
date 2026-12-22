@@ -29,7 +29,8 @@ only where it was copied; tests that compare against the original apps skip with
 Each agent adds a note in `docs/handovers/` when it finishes a task or a session, named after
 the task IDs (for example `G-4-G-3-X-3.md`). A note records what was done, how it was
 verified, what remains and what the other agent needs to know. Update the backlog status in
-the same pull request.
+the same pull request; this is allowed in an implementation pull request (AGENTS.md section 12,
+rule 3).
 
 | Note                                       | Agent  | Date       | Tasks         |
 | ------------------------------------------ | ------ | ---------- | ------------- |
